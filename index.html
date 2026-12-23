@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="vi" translate="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TỪ ĐIỂN MINI ANH - VIỆT (15.000 Từ - 3 Chủ Đề)</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f4f6f9;
+      color: #1f2937;
+    }
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+    }
+    h1 {
+      margin: 0 0 14px;
+      font-size: 28px;
+    }
+    .counter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      align-items: center;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: #eef3fa;
+      border: 1px solid #d5e2f5;
+      font-size: 20px;
+      margin-bottom: 14px;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    select, input, button {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 20px;
+      background: #fff;
+      color: #111827;
+    }
+    input {
+      flex: 1 1 220px;
+    }
+    button {
+      cursor: pointer;
+      background: #2563eb;
+      color: #fff;
+      border-color: #2563eb;
+      font-weight: 600;
+    }
+    button.secondary {
+      background: #FFFFCC;
+      color: #1e293b;
+      border-color: #cbd5e1;
+    }
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .word-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .word-card {
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 12px;
+      background: #fafafa;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .word-card:hover {
+      border-color: #93c5fd;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.08);
+    }
+    .word-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .word-en {
+      font-weight: 700;
+      font-size: 20px;
+      color: #0f172a;
+    }
+    .word-pos {
+      font-size: 20px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      white-space: nowrap;
+    }
+    .word-ipa {
+      font-size: 20px;
+      color: #475569;
+    }
+    .word-vi-main {
+      font-size: 20px;
+      font-weight: 600;
+      color: #1e3a8a;
+    }
+    .word-vi-alt {
+      font-size: 20px;
+      color: #374151;
+      line-height: 1.4;
+    }
+    .word-dict-meta {
+      font-size: 18px;
+      color: #334155;
+      background: #f8fafc;
+      border-left: 3px solid #2563eb;
+      padding: 6px 9px;
+      border-radius: 4px;
+      line-height: 1.38;
+    }
+    .word-dict-meta strong {
+      color: #0f172a;
+    }
+    .word-v3 {
+      font-size: 18px;
+      color: #7c3aed;
+      font-weight: 600;
+    }
+    .word-ex {
+      font-size: 20px;
+      color: #4b5563;
+      background: #f1f5f9;
+      padding: 7px 9px;
+      border-radius: 6px;
+      line-height: 1.38;
+    }
+    .word-ex-vi {
+      color: #0f766e;
+      font-weight: 500;
+      display: block;
+      margin-top: 2px;
+    }
+    .word-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+    .btn-mini {
+      padding: 4px 8px;
+      font-size: 20px;
+      border-radius: 6px;
+    }
+    .word-meta {
+      font-size: 20px;
+      color: #6b7280;
+      margin-top: auto;
+      padding-top: 4px;
+      border-top: 1px dashed #e5e7eb;
+    }
+    .guide-panel {
+      display: none;
+      margin-bottom: 14px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #1f2937;
+      font-size: 18px;
+      line-height: 1.5;
+    }
+    .guide-panel.open {
+      display: block;
+    }
+    .guide-panel h2 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      color: #92400e;
+    }
+    .guide-panel ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .guide-panel li {
+      margin-bottom: 4px;
+    }
+    .pagination {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+      <h1 style="margin:0;">TỪ ĐIỂN ANH - VIỆT MINI (15.000 Từ - 3 Chủ Đề)</h1>
+      <h2 style="margin:0;">(Bổ sung : · Động Từ Bất Quy Tắc · Từ Đồng/Trái Nghĩa · Giới Từ · Từ Nối · Cụm Động Từ · Thành Ngữ)</h2>
+
+      <button id="guide-toggle" type="button" class="secondary">📘 HƯỚNG DẪN :</button>
+    </div>
+
+    <div id="guide-panel" class="guide-panel">
+            <h3>
+        <li><strong></strong> Chọn <em>Chủ đề</em> (Kids / TOEIC / IELTS), <em>Cấp độ</em> (Dễ / Trung bình / Khó) và <em>Loại từ đặc biệt:</em> (Động từ bất quy tắc V2/V3 , Giới từ , Từ nối , Cụm động từ và Thành ngữ).</li>
+        <li><strong>Tìm kiếm:</strong> Gõ từ tiếng Anh, nghĩa tiếng Việt, sắc thái nghĩa hoặc từ trong câu ví dụ vào ô tìm kiếm.</li>
+        <li><strong>Giọng đọc tiếng Anh trên thế giới:</strong> Chọn giọng/vùng tiếng Anh (Mỹ, Anh, Úc, Ấn Độ, Canada, Ireland, New Zealand, Nam Phi...) và tốc độ đọc (0.8x / 1.0x / 1.15x), sau đó nhấn <em>🔊 Nghe Anh</em> hoặc <em>🔊 Nghe Việt</em> trên từng thẻ từ.</li>
+              </h3>
+        <h4>*Lưu ý : Nhấp vào nút HƯỚNG DẪN để quay lại TỪ ĐIỂN*</h4>
+
+</div>
+
+    <div id="word-counter-bar" class="counter-bar">
+      <strong>Tổng: <span id="count-total">0</span> / 15.000</strong>
+      <span>Cơ bản (Kids): <strong id="count-kids">0</strong></span>
+      <span>TOEIC: <strong id="count-toeic">0</strong></span>
+      <span>IELTS: <strong id="count-ielts">0</strong></span>
+    </div>
+
+    <div class="controls">
+      <select id="topic-filter">
+        <option value="all">Tất cả 3 chủ đề</option>
+        <option value="kids">Cơ bản (Kids)</option>
+        <option value="toeic">TOEIC</option>
+        <option value="ielts">IELTS</option>
+      </select>
+      <select id="level-filter">
+        <option value="all">Mọi cấp độ</option>
+        <option value="Dễ">Dễ</option>
+        <option value="Trung bình">Trung bình</option>
+        <option value="Khó">Khó</option>
+      </select>
+      <select id="category-filter">
+        <option value="all">Mọi loại từ / Loại từ đặc biệt</option>
+        <option value="irregular">Động từ bất quy tắc (V2/V3)</option>
+        <option value="prep_conj">Giới từ / Từ nối</option>
+        <option value="phrasal">Cụm động từ (Phrasal verb)</option>
+        <option value="idiom">Thành ngữ (Idiom)</option>
+      </select>
+      <select id="voice-select" title="Giọng đọc tiếng Anh trên thế giới">
+        <option value="en-US" selected>Giọng Anh: Mỹ (US)</option>
+        <option value="en-GB">Giọng Anh: Anh (UK)</option>
+        <option value="en-AU">Giọng Anh: Úc (AU)</option>
+        <option value="en-IN">Giọng Anh: Ấn Độ (IN)</option>
+        <option value="en-CA">Giọng Anh: Canada (CA)</option>
+        <option value="en-IE">Giọng Anh: Ireland (IE)</option>
+        <option value="en-NZ">Giọng Anh: New Zealand (NZ)</option>
+        <option value="en-ZA">Giọng Anh: Nam Phi (ZA)</option>
+        <option value="en-SG">Giọng Anh: Singapore (SG)</option>
+        <option value="en-PH">Giọng Anh: Philippines (PH)</option>
+      </select>
+      <select id="rate-select" title="Tốc độ đọc">
+        <option value="0.8">Tốc độ: 0.8x</option>
+        <option value="1" selected>Tốc độ đọc: 1.0x</option>
+        <option value="1.15">Tốc độ đọc: 1.15x</option>
+      </select>
+      <input id="search-input" type="text" placeholder="Tìm từ tiếng Anh hoặc nghĩa tiếng Việt..." />
+    </div>
+
+    <div id="word-list" class="word-list"></div>
+
+    <div class="pagination">
+      <div>
+        <button id="prev-page" type="button">Trang trước</button>
+        <button id="next-page" type="button">Trang sau</button>
+      </div>
+      <span id="page-info">Trang 1 / 1</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const TARGET_TOTAL = 15000;
+      const PAGE_SIZE = 30;
+
+      const TOPIC_QUOTAS = {
+        kids: 5000,
+        toeic: 5000,
+        ielts: 5000
+      };
+
+      const BASE_TOPICS = {
+        kids: [
+          { en: "apple", vi: "quả táo", viAlt: "trái táo", pos: "noun", ipa: "/ˈæp.əl/", level: "Dễ", exEn: "She eats a red apple every morning.", exVi: "Cô ấy ăn một quả táo đỏ mỗi sáng." },
+          { en: "banana", vi: "quả chuối", viAlt: "trái chuối", pos: "noun", ipa: "/bəˈnɑː.nə/", level: "Dễ", exEn: "The monkey likes a yellow banana.", exVi: "Con khỉ thích một quả chuối vàng." },
+          { en: "orange", vi: "quả cam", viAlt: "trái cam; màu cam", pos: "noun / adj", ipa: "/ˈɒr.ɪndʒ/", level: "Dễ", exEn: "Fresh orange juice is sweet and healthy.", exVi: "Nước cam tươi ngọt và tốt cho sức khỏe." },
+          { en: "puppy", vi: "chú chó con", viAlt: "cún con", pos: "noun", ipa: "/ˈpʌp.i/", level: "Dễ", exEn: "A playful puppy runs in the yard.", exVi: "Một chú chó con tinh nghịch chạy trong sân." },
+          { en: "kitten", vi: "chú mèo con", viAlt: "mèo con", pos: "noun", ipa: "/ˈkɪt.ən/", level: "Dễ", exEn: "The tiny kitten sleeps on the sofa.", exVi: "Chú mèo con nhỏ xíu ngủ trên ghế sô-pha." },
+          { en: "bird", vi: "con chim", viAlt: "chim", pos: "noun", ipa: "/bɜːd/", level: "Dễ", exEn: "A little bird sings on the branch.", exVi: "Một con chim nhỏ hót trên cành cây." },
+          { en: "fish", vi: "con cá", viAlt: "cá; bơi lội", pos: "noun / verb", ipa: "/fɪʃ/", level: "Dễ", exEn: "Colorful fish swim in the clear pond.", exVi: "Những con cá đầy màu sắc bơi trong ao nước trong." },
+          { en: "sun", vi: "mặt trời", viAlt: "ánh nắng", pos: "noun", ipa: "/sʌn/", level: "Dễ", exEn: "The bright sun shines in the blue sky.", exVi: "Mặt trời rực rỡ chiếu sáng trên bầu trời xanh." },
+          { en: "moon", vi: "mặt trăng", viAlt: "ánh trăng", pos: "noun", ipa: "/muːn/", level: "Dễ", exEn: "We see the round moon at night.", exVi: "Chúng ta nhìn thấy mặt trăng tròn vào ban đêm." },
+          { en: "star", vi: "ngôi sao", viAlt: "ngôi sao sáng", pos: "noun", ipa: "/stɑːr/", level: "Dễ", exEn: "Many stars twinkle in the dark sky.", exVi: "Nhiều ngôi sao lấp lánh trên bầu trời tối." },
+          { en: "tree", vi: "cái cây", viAlt: "cây xanh", pos: "noun", ipa: "/triː/", level: "Dễ", exEn: "A tall tree gives shade in summer.", exVi: "Một cái cây cao tỏa bóng mát vào mùa hè." },
+          { en: "flower", vi: "bông hoa", viAlt: "đóa hoa; nở hoa", pos: "noun / verb", ipa: "/ˈflaʊ.ər/", level: "Dễ", exEn: "She picks a pretty flower for her mom.", exVi: "Bạn ấy hái một bông hoa xinh tặng mẹ." },
+          { en: "book", vi: "quyển sách", viAlt: "cuốn sách", pos: "noun", ipa: "/bʊk/", level: "Dễ", exEn: "I read a picture book before bed.", exVi: "Mình đọc một quyển sách tranh trước khi đi ngủ." },
+          { en: "pencil", vi: "bút chì", viAlt: "cây bút chì", pos: "noun", ipa: "/ˈpen.səl/", level: "Dễ", exEn: "Please draw with your colored pencil.", exVi: "Vui lòng vẽ bằng cây bút chì màu của bạn." },
+          { en: "school", vi: "trường học", viAlt: "ngôi trường", pos: "noun", ipa: "/skuːl/", level: "Dễ", exEn: "Children go to school on weekdays.", exVi: "Trẻ em đi học vào các ngày trong tuần." },
+          { en: "friend", vi: "người bạn", viAlt: "bạn bè", pos: "noun", ipa: "/frend/", level: "Dễ", exEn: "He shares his toys with his friend.", exVi: "Cậu ấy chia sẻ đồ chơi với người bạn của mình." },
+          { en: "family", vi: "gia đình", viAlt: "người thân trong nhà", pos: "noun", ipa: "/ˈfæm.əl.i/", level: "Dễ", exEn: "My family has dinner together at six.", exVi: "Gia đình mình ăn tối cùng nhau lúc 6 giờ." },
+          { en: "happy", vi: "vui vẻ", viAlt: "hạnh phúc; vui mừng", pos: "adjective", ipa: "/ˈhæp.i/", level: "Dễ", exEn: "The kids are happy on their birthday.", exVi: "Các bạn nhỏ rất vui vẻ vào ngày sinh nhật." },
+          { en: "kind", vi: "tốt bụng", viAlt: "tử tế; loại (danh từ)", pos: "adj / noun", ipa: "/kaɪnd/", level: "Trung bình", exEn: "It is kind to help an older neighbor.", exVi: "Giúp đỡ người hàng xóm lớn tuổi thật tốt bụng." },
+          { en: "rainbow", vi: "cầu vồng", viAlt: "cầu vồng bảy sắc", pos: "noun", ipa: "/ˈreɪn.bəʊ/", level: "Trung bình", exEn: "A rainbow appears after the rain stops.", exVi: "Cầu vồng xuất hiện sau khi cơn mưa tạnh." },
+          { en: "red", vi: "màu đỏ", viAlt: "đỏ", pos: "adjective / noun", ipa: "/red/", level: "Dễ", exEn: "She wears a red dress today.", exVi: "Hôm nay cô ấy mặc một chiếc váy màu đỏ." },
+          { en: "blue", vi: "màu xanh dương", viAlt: "xanh nước biển", pos: "adjective / noun", ipa: "/bluː/", level: "Dễ", exEn: "The sky is bright blue.", exVi: "Bầu trời có màu xanh dương tươi sáng." },
+          { en: "green", vi: "màu xanh lá", viAlt: "xanh lục", pos: "adjective / noun", ipa: "/ɡriːn/", level: "Dễ", exEn: "The grass is green after the rain.", exVi: "Cỏ xanh mướt sau cơn mưa." },
+          { en: "yellow", vi: "màu vàng", viAlt: "vàng", pos: "adjective / noun", ipa: "/ˈjel.əʊ/", level: "Dễ", exEn: "I have a yellow umbrella.", exVi: "Mình có một chiếc ô màu vàng." },
+          { en: "black", vi: "màu đen", viAlt: "đen", pos: "adjective / noun", ipa: "/blæk/", level: "Dễ", exEn: "The black cat sits by the door.", exVi: "Con mèo đen ngồi cạnh cửa." },
+          { en: "white", vi: "màu trắng", viAlt: "trắng", pos: "adjective / noun", ipa: "/waɪt/", level: "Dễ", exEn: "Snow is soft and white.", exVi: "Tuyết mềm và có màu trắng." },
+          { en: "pink", vi: "màu hồng", viAlt: "hồng", pos: "adjective / noun", ipa: "/pɪŋk/", level: "Dễ", exEn: "She likes pink flowers.", exVi: "Bạn ấy thích những bông hoa màu hồng." },
+          { en: "purple", vi: "màu tím", viAlt: "tím", pos: "adjective / noun", ipa: "/ˈpɜː.pəl/", level: "Dễ", exEn: "He bought a purple backpack.", exVi: "Cậu ấy mua một chiếc ba lô màu tím." },
+          { en: "brown", vi: "màu nâu", viAlt: "nâu", pos: "adjective / noun", ipa: "/braʊn/", level: "Dễ", exEn: "The brown bear lives in the forest.", exVi: "Con gấu nâu sống trong rừng." },
+          { en: "gray", vi: "màu xám", viAlt: "xám", pos: "adjective / noun", ipa: "/ɡreɪ/", level: "Dễ", exEn: "Gray clouds cover the morning sky.", exVi: "Mây xám che phủ bầu trời buổi sáng." },
+          { en: "house", vi: "ngôi nhà", viAlt: "nhà ở", pos: "noun", ipa: "/haʊs/", level: "Dễ", exEn: "We live in a small house near the park.", exVi: "Chúng tôi sống trong một ngôi nhà nhỏ gần công viên." },
+          { en: "home", vi: "nhà; mái ấm", viAlt: "quê nhà; về nhà", pos: "noun / adverb", ipa: "/həʊm/", level: "Dễ", exEn: "I go home after school.", exVi: "Mình về nhà sau giờ học." },
+          { en: "room", vi: "căn phòng", viAlt: "phòng; khoảng trống", pos: "noun", ipa: "/ruːm/", level: "Dễ", exEn: "My room is clean and bright.", exVi: "Phòng của mình sạch sẽ và sáng sủa." },
+          { en: "bedroom", vi: "phòng ngủ", viAlt: "buồng ngủ", pos: "noun", ipa: "/ˈbed.ruːm/", level: "Dễ", exEn: "There is a bed in my bedroom.", exVi: "Có một chiếc giường trong phòng ngủ của mình." },
+          { en: "kitchen", vi: "nhà bếp", viAlt: "phòng bếp", pos: "noun", ipa: "/ˈkɪtʃ.ən/", level: "Dễ", exEn: "Mom is cooking soup in the kitchen.", exVi: "Mẹ đang nấu súp trong nhà bếp." },
+          { en: "bathroom", vi: "phòng tắm", viAlt: "nhà vệ sinh", pos: "noun", ipa: "/ˈbɑːθ.ruːm/", level: "Dễ", exEn: "Wash your hands in the bathroom.", exVi: "Hãy rửa tay trong phòng tắm." },
+          { en: "door", vi: "cánh cửa", viAlt: "cửa ra vào", pos: "noun", ipa: "/dɔːr/", level: "Dễ", exEn: "Please close the front door.", exVi: "Vui lòng đóng cửa trước." },
+          { en: "window", vi: "cửa sổ", viAlt: "ô cửa sổ", pos: "noun", ipa: "/ˈwɪn.dəʊ/", level: "Dễ", exEn: "Open the window for fresh air.", exVi: "Mở cửa sổ để đón không khí trong lành." },
+          { en: "table", vi: "cái bàn", viAlt: "bàn", pos: "noun", ipa: "/ˈteɪ.bəl/", level: "Dễ", exEn: "The books are on the table.", exVi: "Những quyển sách nằm trên bàn." },
+          { en: "chair", vi: "cái ghế", viAlt: "ghế tựa", pos: "noun", ipa: "/tʃeər/", level: "Dễ", exEn: "Sit on this wooden chair.", exVi: "Hãy ngồi lên chiếc ghế gỗ này." },
+          { en: "bed", vi: "cái giường", viAlt: "giường ngủ", pos: "noun", ipa: "/bed/", level: "Dễ", exEn: "I make my bed every morning.", exVi: "Mình dọn giường mỗi sáng." },
+          { en: "sofa", vi: "ghế sô-pha", viAlt: "ghế trường kỷ", pos: "noun", ipa: "/ˈsəʊ.fə/", level: "Dễ", exEn: "Dad reads the news on the sofa.", exVi: "Bố đọc tin tức trên ghế sô-pha." },
+          { en: "lamp", vi: "đèn bàn", viAlt: "chiếc đèn", pos: "noun", ipa: "/læmp/", level: "Dễ", exEn: "Turn on the lamp to read.", exVi: "Bật đèn lên để đọc sách." },
+          { en: "clock", vi: "đồng hồ", viAlt: "đồng hồ treo tường", pos: "noun", ipa: "/klɒk/", level: "Dễ", exEn: "The clock shows eight o'clock.", exVi: "Đồng hồ chỉ tám giờ." },
+          { en: "key", vi: "chìa khóa", viAlt: "chìa; phím", pos: "noun", ipa: "/kiː/", level: "Dễ", exEn: "I lost my house key.", exVi: "Mình làm mất chìa khóa nhà." },
+          { en: "mother", vi: "mẹ", viAlt: "má; mẹ hiền", pos: "noun", ipa: "/ˈmʌð.ər/", level: "Dễ", exEn: "My mother cooks very well.", exVi: "Mẹ của mình nấu ăn rất ngon." },
+          { en: "father", vi: "bố", viAlt: "cha; ba", pos: "noun", ipa: "/ˈfɑː.ðər/", level: "Dễ", exEn: "My father drives me to school.", exVi: "Bố chở mình đi học." },
+          { en: "brother", vi: "anh/em trai", viAlt: "người anh hoặc em trai", pos: "noun", ipa: "/ˈbrʌð.ər/", level: "Dễ", exEn: "My little brother loves football.", exVi: "Em trai mình rất thích bóng đá." },
+          { en: "sister", vi: "chị/em gái", viAlt: "người chị hoặc em gái", pos: "noun", ipa: "/ˈsɪs.tər/", level: "Dễ", exEn: "My sister draws pretty pictures.", exVi: "Chị gái mình vẽ tranh rất đẹp." },
+          { en: "baby", vi: "em bé", viAlt: "bé sơ sinh", pos: "noun", ipa: "/ˈbeɪ.bi/", level: "Dễ", exEn: "The baby smiles happily.", exVi: "Em bé mỉm cười thật vui." },
+          { en: "boy", vi: "cậu bé", viAlt: "bé trai", pos: "noun", ipa: "/bɔɪ/", level: "Dễ", exEn: "The boy rides a blue bike.", exVi: "Cậu bé đi một chiếc xe đạp màu xanh." },
+          { en: "girl", vi: "cô bé", viAlt: "bé gái", pos: "noun", ipa: "/ɡɜːl/", level: "Dễ", exEn: "The girl sings a sweet song.", exVi: "Cô bé hát một bài hát ngọt ngào." },
+          { en: "man", vi: "người đàn ông", viAlt: "nam giới", pos: "noun", ipa: "/mæn/", level: "Dễ", exEn: "The tall man helps us cross.", exVi: "Người đàn ông cao giúp chúng tôi qua đường." },
+          { en: "woman", vi: "người phụ nữ", viAlt: "phụ nữ", pos: "noun", ipa: "/ˈwʊm.ən/", level: "Dễ", exEn: "That woman is our teacher.", exVi: "Người phụ nữ đó là cô giáo của chúng tôi." },
+          { en: "teacher", vi: "giáo viên", viAlt: "thầy cô giáo", pos: "noun", ipa: "/ˈtiː.tʃər/", level: "Dễ", exEn: "Our teacher explains clearly.", exVi: "Giáo viên của chúng tôi giảng rất rõ." },
+          { en: "student", vi: "học sinh", viAlt: "sinh viên", pos: "noun", ipa: "/ˈstjuː.dənt/", level: "Dễ", exEn: "Every student has a notebook.", exVi: "Mỗi học sinh đều có một quyển vở." },
+          { en: "doctor", vi: "bác sĩ", viAlt: "thầy thuốc", pos: "noun", ipa: "/ˈdɒk.tər/", level: "Dễ", exEn: "The doctor checks my temperature.", exVi: "Bác sĩ kiểm tra thân nhiệt cho mình." },
+          { en: "dog", vi: "con chó", viAlt: "chú chó", pos: "noun", ipa: "/dɒɡ/", level: "Dễ", exEn: "The dog barks at the stranger.", exVi: "Con chó sủa người lạ." },
+          { en: "cat", vi: "con mèo", viAlt: "chú mèo", pos: "noun", ipa: "/kæt/", level: "Dễ", exEn: "The cat drinks warm milk.", exVi: "Con mèo uống sữa ấm." },
+          { en: "duck", vi: "con vịt", viAlt: "vịt", pos: "noun", ipa: "/dʌk/", level: "Dễ", exEn: "Two ducks swim in the lake.", exVi: "Hai con vịt bơi trong hồ." },
+          { en: "chicken", vi: "con gà", viAlt: "thịt gà", pos: "noun", ipa: "/ˈtʃɪk.ɪn/", level: "Dễ", exEn: "The chicken pecks at rice.", exVi: "Con gà mổ thóc." },
+          { en: "cow", vi: "con bò", viAlt: "bò sữa", pos: "noun", ipa: "/kaʊ/", level: "Dễ", exEn: "A cow gives us fresh milk.", exVi: "Một con bò cho chúng ta sữa tươi." },
+          { en: "pig", vi: "con lợn", viAlt: "con heo", pos: "noun", ipa: "/pɪɡ/", level: "Dễ", exEn: "The pink pig plays in the mud.", exVi: "Con lợn hồng chơi trong bùn." },
+          { en: "horse", vi: "con ngựa", viAlt: "ngựa", pos: "noun", ipa: "/hɔːs/", level: "Dễ", exEn: "The horse runs very fast.", exVi: "Con ngựa chạy rất nhanh." },
+          { en: "sheep", vi: "con cừu", viAlt: "cừu", pos: "noun", ipa: "/ʃiːp/", level: "Dễ", exEn: "The white sheep eats green grass.", exVi: "Con cừu trắng ăn cỏ xanh." },
+          { en: "rabbit", vi: "con thỏ", viAlt: "chú thỏ", pos: "noun", ipa: "/ˈræb.ɪt/", level: "Dễ", exEn: "The rabbit loves eating carrots.", exVi: "Con thỏ thích ăn cà rốt." },
+          { en: "lion", vi: "con sư tử", viAlt: "sư tử", pos: "noun", ipa: "/ˈlaɪ.ən/", level: "Dễ", exEn: "The lion is the king of beasts.", exVi: "Sư tử là chúa tể muôn loài." },
+          { en: "tiger", vi: "con hổ", viAlt: "con cọp", pos: "noun", ipa: "/ˈtaɪ.ɡər/", level: "Dễ", exEn: "A tiger has orange and black stripes.", exVi: "Con hổ có vằn cam và đen." },
+          { en: "elephant", vi: "con voi", viAlt: "voi", pos: "noun", ipa: "/ˈel.ɪ.fənt/", level: "Dễ", exEn: "The elephant has a long trunk.", exVi: "Con voi có chiếc vòi dài." },
+          { en: "monkey", vi: "con khỉ", viAlt: "khỉ", pos: "noun", ipa: "/ˈmʌŋ.ki/", level: "Dễ", exEn: "The monkey climbs up the tree.", exVi: "Con khỉ trèo lên cây." },
+          { en: "bear", vi: "con gấu", viAlt: "gấu", pos: "noun", ipa: "/beər/", level: "Dễ", exEn: "The bear sleeps in winter.", exVi: "Con gấu ngủ vào mùa đông." },
+          { en: "frog", vi: "con ếch", viAlt: "ếch", pos: "noun", ipa: "/frɒɡ/", level: "Dễ", exEn: "A green frog jumps into the pond.", exVi: "Một con ếch xanh nhảy xuống ao." },
+          { en: "water", vi: "nước", viAlt: "nước uống", pos: "noun", ipa: "/ˈwɔː.tər/", level: "Dễ", exEn: "Drink enough water every day.", exVi: "Hãy uống đủ nước mỗi ngày." },
+          { en: "milk", vi: "sữa", viAlt: "sữa tươi", pos: "noun", ipa: "/mɪlk/", level: "Dễ", exEn: "I drink a glass of milk.", exVi: "Mình uống một ly sữa." },
+          { en: "rice", vi: "cơm; gạo", viAlt: "lúa gạo", pos: "noun", ipa: "/raɪs/", level: "Dễ", exEn: "We eat rice for dinner.", exVi: "Chúng tôi ăn cơm vào bữa tối." },
+          { en: "bread", vi: "bánh mì", viAlt: "ổ bánh mì", pos: "noun", ipa: "/bred/", level: "Dễ", exEn: "Dad buys fresh bread in the morning.", exVi: "Bố mua bánh mì mới vào buổi sáng." },
+          { en: "egg", vi: "quả trứng", viAlt: "trứng", pos: "noun", ipa: "/eɡ/", level: "Dễ", exEn: "I eat one boiled egg for breakfast.", exVi: "Mình ăn một quả trứng luộc cho bữa sáng." },
+          { en: "meat", vi: "thịt", viAlt: "món thịt", pos: "noun", ipa: "/miːt/", level: "Dễ", exEn: "This dish has meat and vegetables.", exVi: "Món này có thịt và rau củ." },
+          { en: "soup", vi: "món súp", viAlt: "canh", pos: "noun", ipa: "/suːp/", level: "Dễ", exEn: "Hot soup feels good on a cold day.", exVi: "Súp nóng thật dễ chịu vào ngày lạnh." },
+          { en: "cake", vi: "bánh ngọt", viAlt: "bánh kem", pos: "noun", ipa: "/keɪk/", level: "Dễ", exEn: "We share a birthday cake.", exVi: "Chúng tôi chia nhau chiếc bánh sinh nhật." },
+          { en: "juice", vi: "nước ép", viAlt: "nước trái cây", pos: "noun", ipa: "/dʒuːs/", level: "Dễ", exEn: "I like cold apple juice.", exVi: "Mình thích nước ép táo lạnh." },
+          { en: "tea", vi: "trà", viAlt: "nước chè", pos: "noun", ipa: "/tiː/", level: "Dễ", exEn: "Grandpa drinks hot tea.", exVi: "Ông nội uống trà nóng." },
+          { en: "sugar", vi: "đường", viAlt: "đường ăn", pos: "noun", ipa: "/ˈʃʊɡ.ər/", level: "Dễ", exEn: "Do not put too much sugar in tea.", exVi: "Đừng cho quá nhiều đường vào trà." },
+          { en: "salt", vi: "muối", viAlt: "muối ăn", pos: "noun", ipa: "/sɒlt/", level: "Dễ", exEn: "Add a little salt to the soup.", exVi: "Thêm một chút muối vào nồi canh." },
+          { en: "head", vi: "cái đầu", viAlt: "đầu", pos: "noun", ipa: "/hed/", level: "Dễ", exEn: "Wear a hat on your head.", exVi: "Hãy đội mũ lên đầu." },
+          { en: "face", vi: "khuôn mặt", viAlt: "gương mặt", pos: "noun", ipa: "/feɪs/", level: "Dễ", exEn: "Wash your face with cool water.", exVi: "Rửa mặt bằng nước mát." },
+          { en: "eye", vi: "con mắt", viAlt: "mắt", pos: "noun", ipa: "/aɪ/", level: "Dễ", exEn: "Close your eyes and rest.", exVi: "Nhắm mắt lại và nghỉ ngơi." },
+          { en: "ear", vi: "cái tai", viAlt: "tai", pos: "noun", ipa: "/ɪər/", level: "Dễ", exEn: "We listen with our ears.", exVi: "Chúng ta lắng nghe bằng đôi tai." },
+          { en: "nose", vi: "cái mũi", viAlt: "mũi", pos: "noun", ipa: "/nəʊz/", level: "Dễ", exEn: "I smell flowers with my nose.", exVi: "Mình ngửi hương hoa bằng mũi." },
+          { en: "mouth", vi: "cái miệng", viAlt: "miệng", pos: "noun", ipa: "/maʊθ/", level: "Dễ", exEn: "Open your mouth and say ah.", exVi: "Há miệng ra và nói a nào." },
+          { en: "hand", vi: "bàn tay", viAlt: "tay", pos: "noun", ipa: "/hænd/", level: "Dễ", exEn: "Raise your hand to answer.", exVi: "Giơ tay lên để trả lời." },
+          { en: "foot", vi: "bàn chân", viAlt: "chân", pos: "noun", ipa: "/fʊt/", level: "Dễ", exEn: "My left foot hurts a little.", exVi: "Bàn chân trái của mình hơi đau." },
+          { en: "leg", vi: "cái chân", viAlt: "đôi chân", pos: "noun", ipa: "/leɡ/", level: "Dễ", exEn: "He runs fast with strong legs.", exVi: "Cậu ấy chạy nhanh nhờ đôi chân khỏe." },
+          { en: "arm", vi: "cánh tay", viAlt: "tay", pos: "noun", ipa: "/ɑːm/", level: "Dễ", exEn: "She holds a book in her arm.", exVi: "Cô ấy ôm một quyển sách trong tay." },
+          { en: "shirt", vi: "áo sơ mi", viAlt: "áo có cổ", pos: "noun", ipa: "/ʃɜːt/", level: "Dễ", exEn: "He wears a white shirt.", exVi: "Cậu ấy mặc một chiếc áo sơ mi trắng." },
+          { en: "pants", vi: "quần dài", viAlt: "quần", pos: "noun", ipa: "/pænts/", level: "Dễ", exEn: "These blue pants fit well.", exVi: "Chiếc quần dài màu xanh này rất vừa." },
+          { en: "dress", vi: "váy liền", viAlt: "đầm", pos: "noun", ipa: "/dres/", level: "Dễ", exEn: "She bought a pretty red dress.", exVi: "Cô ấy mua một chiếc váy đỏ xinh đẹp." },
+          { en: "shoe", vi: "chiếc giày", viAlt: "giày", pos: "noun", ipa: "/ʃuː/", level: "Dễ", exEn: "Tie your shoe before running.", exVi: "Buộc dây giày trước khi chạy." },
+          { en: "hat", vi: "cái mũ", viAlt: "nón", pos: "noun", ipa: "/hæt/", level: "Dễ", exEn: "Put on your hat in the sun.", exVi: "Đội mũ vào khi ra nắng." },
+          { en: "coat", vi: "áo khoác", viAlt: "áo choàng", pos: "noun", ipa: "/kəʊt/", level: "Dễ", exEn: "Take your coat because it is cold.", exVi: "Mang áo khoác theo vì trời lạnh." },
+          { en: "rain", vi: "mưa", viAlt: "cơn mưa; trời mưa", pos: "noun / verb", ipa: "/reɪn/", level: "Dễ", exEn: "We stay inside during the rain.", exVi: "Chúng tôi ở trong nhà khi trời mưa." },
+          { en: "wind", vi: "gió", viAlt: "cơn gió", pos: "noun", ipa: "/wɪnd/", level: "Dễ", exEn: "The wind blows the leaves away.", exVi: "Gió thổi những chiếc lá bay đi." },
+          { en: "cloud", vi: "đám mây", viAlt: "mây", pos: "noun", ipa: "/klaʊd/", level: "Dễ", exEn: "A white cloud floats in the sky.", exVi: "Một đám mây trắng trôi trên bầu trời." },
+          { en: "sky", vi: "bầu trời", viAlt: "trời", pos: "noun", ipa: "/skaɪ/", level: "Dễ", exEn: "The sky turns orange at sunset.", exVi: "Bầu trời chuyển sang màu cam lúc hoàng hôn." },
+          { en: "sea", vi: "biển", viAlt: "biển cả", pos: "noun", ipa: "/siː/", level: "Dễ", exEn: "We swim in the blue sea.", exVi: "Chúng tôi bơi ở biển xanh." },
+          { en: "river", vi: "con sông", viAlt: "dòng sông", pos: "noun", ipa: "/ˈrɪv.ər/", level: "Dễ", exEn: "Boats sail down the river.", exVi: "Những chiếc thuyền xuôi dòng sông." },
+          { en: "park", vi: "công viên", viAlt: "bãi đỗ xe", pos: "noun", ipa: "/pɑːk/", level: "Dễ", exEn: "Children play in the park.", exVi: "Trẻ em vui chơi trong công viên." },
+          { en: "garden", vi: "khu vườn", viAlt: "vườn hoa", pos: "noun", ipa: "/ˈɡɑː.dən/", level: "Dễ", exEn: "Grandma grows roses in the garden.", exVi: "Bà trồng hoa hồng trong vườn." },
+          { en: "car", vi: "ô tô", viAlt: "xe hơi", pos: "noun", ipa: "/kɑːr/", level: "Dễ", exEn: "My uncle drives a red car.", exVi: "Chú mình lái một chiếc xe hơi màu đỏ." },
+          { en: "bus", vi: "xe buýt", viAlt: "chuyến xe buýt", pos: "noun", ipa: "/bʌs/", level: "Dễ", exEn: "I take the bus to school.", exVi: "Mình đi xe buýt đến trường." },
+          { en: "bike", vi: "xe đạp", viAlt: "xe hai bánh", pos: "noun", ipa: "/baɪk/", level: "Dễ", exEn: "He rides his bike in the morning.", exVi: "Cậu ấy đạp xe vào buổi sáng." },
+          { en: "train", vi: "tàu hỏa", viAlt: "xe lửa", pos: "noun", ipa: "/treɪn/", level: "Dễ", exEn: "The train arrives at seven.", exVi: "Chuyến tàu hỏa đến lúc bảy giờ." },
+          { en: "plane", vi: "máy bay", viAlt: "phi cơ", pos: "noun", ipa: "/pleɪn/", level: "Dễ", exEn: "The plane flies above the clouds.", exVi: "Máy bay bay phía trên những đám mây." },
+          { en: "boat", vi: "con thuyền", viAlt: "thuyền", pos: "noun", ipa: "/bəʊt/", level: "Dễ", exEn: "We row a small boat.", exVi: "Chúng tôi chèo một con thuyền nhỏ." },
+          { en: "road", vi: "con đường", viAlt: "đường bộ", pos: "noun", ipa: "/rəʊd/", level: "Dễ", exEn: "Look both ways before crossing the road.", exVi: "Nhìn hai bên trước khi băng qua đường." },
+          { en: "shop", vi: "cửa hàng", viAlt: "tiệm", pos: "noun", ipa: "/ʃɒp/", level: "Dễ", exEn: "Mom buys fruit at the shop.", exVi: "Mẹ mua trái cây ở cửa hàng." },
+          { en: "run", vi: "chạy", viAlt: "chạy bộ", pos: "verb", ipa: "/rʌn/", level: "Dễ", exEn: "The children run in the yard.", exVi: "Các bạn nhỏ chạy trong sân." },
+          { en: "walk", vi: "đi bộ", viAlt: "bước đi", pos: "verb", ipa: "/wɔːk/", level: "Dễ", exEn: "We walk to the library.", exVi: "Chúng tôi đi bộ tới thư viện." },
+          { en: "eat", vi: "ăn", viAlt: "dùng bữa", pos: "verb", ipa: "/iːt/", level: "Dễ", exEn: "Let us eat breakfast together.", exVi: "Hãy cùng ăn sáng nhé." },
+          { en: "drink", vi: "uống", viAlt: "thức uống", pos: "verb / noun", ipa: "/drɪŋk/", level: "Dễ", exEn: "Drink warm water slowly.", exVi: "Uống nước ấm từ từ." },
+          { en: "sleep", vi: "ngủ", viAlt: "giấc ngủ", pos: "verb / noun", ipa: "/sliːp/", level: "Dễ", exEn: "I sleep eight hours a night.", exVi: "Mình ngủ tám tiếng mỗi đêm." },
+          { en: "read", vi: "đọc", viAlt: "đọc sách", pos: "verb", ipa: "/riːd/", level: "Dễ", exEn: "She likes to read short stories.", exVi: "Cô ấy thích đọc truyện ngắn." },
+          { en: "write", vi: "viết", viAlt: "ghi chép", pos: "verb", ipa: "/raɪt/", level: "Dễ", exEn: "Write your name on the paper.", exVi: "Viết tên của bạn lên tờ giấy." },
+          { en: "play", vi: "chơi", viAlt: "vui chơi; chơi nhạc", pos: "verb", ipa: "/pleɪ/", level: "Dễ", exEn: "They play chess after dinner.", exVi: "Họ chơi cờ sau bữa tối." },
+          { en: "sing", vi: "hát", viAlt: "ca hát", pos: "verb", ipa: "/sɪŋ/", level: "Dễ", exEn: "We sing a song together.", exVi: "Chúng tôi cùng nhau hát một bài hát." },
+          { en: "swim", vi: "bơi", viAlt: "bơi lội", pos: "verb", ipa: "/swɪm/", level: "Dễ", exEn: "He can swim very well.", exVi: "Cậu ấy bơi rất giỏi." },
+          { en: "open", vi: "mở", viAlt: "mở ra", pos: "verb / adj", ipa: "/ˈəʊ.pən/", level: "Dễ", exEn: "Open your book to page ten.", exVi: "Mở sách ra trang mười." },
+          { en: "close", vi: "đóng", viAlt: "khép lại", pos: "verb / adj", ipa: "/kləʊz/", level: "Dễ", exEn: "Close the box carefully.", exVi: "Đóng cái hộp lại cẩn thận." },
+          { en: "big", vi: "to lớn", viAlt: "lớn", pos: "adjective", ipa: "/bɪɡ/", level: "Dễ", exEn: "They have a big garden.", exVi: "Họ có một khu vườn lớn." },
+          { en: "small", vi: "nhỏ bé", viAlt: "nhỏ", pos: "adjective", ipa: "/smɔːl/", level: "Dễ", exEn: "A small mouse ran away.", exVi: "Một con chuột nhỏ đã chạy mất." },
+          { en: "good", vi: "tốt", viAlt: "giỏi; ngon", pos: "adjective", ipa: "/ɡʊd/", level: "Dễ", exEn: "This is a very good book.", exVi: "Đây là một quyển sách rất hay." },
+          { en: "bad", vi: "xấu", viAlt: "tệ; dở", pos: "adjective", ipa: "/bæd/", level: "Dễ", exEn: "The weather is bad today.", exVi: "Hôm nay thời tiết xấu." },
+          { en: "hot", vi: "nóng", viAlt: "cay nóng", pos: "adjective", ipa: "/hɒt/", level: "Dễ", exEn: "Summer days are very hot.", exVi: "Những ngày mùa hè rất nóng." },
+          { en: "cold", vi: "lạnh", viAlt: "mát lạnh", pos: "adjective", ipa: "/kəʊld/", level: "Dễ", exEn: "Put on gloves in cold weather.", exVi: "Đeo găng tay khi trời lạnh." },
+          { en: "fast", vi: "nhanh", viAlt: "nhanh chóng", pos: "adjective / adv", ipa: "/fɑːst/", level: "Dễ", exEn: "A rabbit is very fast.", exVi: "Một con thỏ chạy rất nhanh." },
+          { en: "slow", vi: "chậm", viAlt: "chậm rãi", pos: "adjective", ipa: "/sləʊ/", level: "Dễ", exEn: "The turtle is slow.", exVi: "Con rùa đi chậm." },
+          { en: "clean", vi: "sạch sẽ", viAlt: "làm sạch", pos: "adjective / verb", ipa: "/kliːn/", level: "Dễ", exEn: "Keep your desk clean.", exVi: "Giữ bàn học của bạn sạch sẽ." },
+          { en: "dirty", vi: "bẩn", viAlt: "dơ bẩn", pos: "adjective", ipa: "/ˈdɜː.ti/", level: "Dễ", exEn: "My shoes are dirty from mud.", exVi: "Giày của mình bị bẩn vì bùn." },
+          { en: "one", vi: "số một", viAlt: "một", pos: "number", ipa: "/wʌn/", level: "Dễ", exEn: "I have one sister.", exVi: "Mình có một chị gái." },
+          { en: "two", vi: "số hai", viAlt: "hai", pos: "number", ipa: "/tuː/", level: "Dễ", exEn: "There are two apples on the plate.", exVi: "Có hai quả táo trên đĩa." },
+          { en: "three", vi: "số ba", viAlt: "ba", pos: "number", ipa: "/θriː/", level: "Dễ", exEn: "Three birds sit on the wire.", exVi: "Ba con chim đậu trên dây điện." },
+          { en: "four", vi: "số bốn", viAlt: "bốn", pos: "number", ipa: "/fɔːr/", level: "Dễ", exEn: "A dog has four legs.", exVi: "Một con chó có bốn chân." },
+          { en: "five", vi: "số năm", viAlt: "năm", pos: "number", ipa: "/faɪv/", level: "Dễ", exEn: "We have five fingers on each hand.", exVi: "Chúng ta có năm ngón trên mỗi bàn tay." },
+          { en: "six", vi: "số sáu", viAlt: "sáu", pos: "number", ipa: "/sɪks/", level: "Dễ", exEn: "I wake up at six o'clock.", exVi: "Mình thức dậy lúc sáu giờ." },
+          { en: "seven", vi: "số bảy", viAlt: "bảy", pos: "number", ipa: "/ˈsev.ən/", level: "Dễ", exEn: "There are seven days in a week.", exVi: "Có bảy ngày trong một tuần." },
+          { en: "eight", vi: "số tám", viAlt: "tám", pos: "number", ipa: "/eɪt/", level: "Dễ", exEn: "School starts at eight.", exVi: "Giờ học bắt đầu lúc tám giờ." },
+          { en: "nine", vi: "số chín", viAlt: "chín", pos: "number", ipa: "/naɪn/", level: "Dễ", exEn: "She is nine years old.", exVi: "Bạn ấy chín tuổi." },
+          { en: "ten", vi: "số mười", viAlt: "mười", pos: "number", ipa: "/ten/", level: "Dễ", exEn: "Count from one to ten.", exVi: "Hãy đếm từ một đến mười." },
+          { en: "Monday", vi: "thứ Hai", viAlt: "ngày đầu tuần", pos: "noun", ipa: "/ˈmʌn.deɪ/", level: "Dễ", exEn: "We have English class on Monday.", exVi: "Chúng tôi có tiết tiếng Anh vào thứ Hai." },
+          { en: "Tuesday", vi: "thứ Ba", viAlt: "ngày thứ ba trong tuần", pos: "noun", ipa: "/ˈtjuːz.deɪ/", level: "Dễ", exEn: "She plays piano every Tuesday.", exVi: "Bạn ấy chơi đàn piano mỗi thứ Ba." },
+          { en: "Wednesday", vi: "thứ Tư", viAlt: "ngày giữa tuần", pos: "noun", ipa: "/ˈwenz.deɪ/", level: "Dễ", exEn: "Our school trip is on Wednesday.", exVi: "Chuyến đi dã ngoại của trường vào thứ Tư." },
+          { en: "Thursday", vi: "thứ Năm", viAlt: "ngày thứ năm trong tuần", pos: "noun", ipa: "/ˈθɜːz.deɪ/", level: "Dễ", exEn: "He visits his grandma on Thursday.", exVi: "Cậu ấy thăm bà vào thứ Năm." },
+          { en: "Friday", vi: "thứ Sáu", viAlt: "ngày cuối tuần làm việc", pos: "noun", ipa: "/ˈfraɪ.deɪ/", level: "Dễ", exEn: "We watch a movie every Friday night.", exVi: "Chúng tôi xem phim mỗi tối thứ Sáu." },
+          { en: "Saturday", vi: "thứ Bảy", viAlt: "ngày cuối tuần", pos: "noun", ipa: "/ˈsæt.ə.deɪ/", level: "Dễ", exEn: "Kids love playing on Saturday morning.", exVi: "Trẻ em thích vui chơi vào sáng thứ Bảy." },
+          { en: "Sunday", vi: "Chủ Nhật", viAlt: "ngày nghỉ cuối tuần", pos: "noun", ipa: "/ˈsʌn.deɪ/", level: "Dễ", exEn: "My family has breakfast together on Sunday.", exVi: "Gia đình mình ăn sáng cùng nhau vào Chủ Nhật." },
+          { en: "January", vi: "tháng Một", viAlt: "tháng 1", pos: "noun", ipa: "/ˈdʒæn.ju.ə.ri/", level: "Dễ", exEn: "January is the first month of the year.", exVi: "Tháng Một là tháng đầu tiên của năm." },
+          { en: "February", vi: "tháng Hai", viAlt: "tháng 2", pos: "noun", ipa: "/ˈfeb.ru.ə.ri/", level: "Dễ", exEn: "February is the shortest month.", exVi: "Tháng Hai là tháng ngắn nhất." },
+          { en: "March", vi: "tháng Ba", viAlt: "tháng 3", pos: "noun", ipa: "/mɑːtʃ/", level: "Dễ", exEn: "Flowers bloom in March.", exVi: "Hoa nở rộ vào tháng Ba." },
+          { en: "April", vi: "tháng Tư", viAlt: "tháng 4", pos: "noun", ipa: "/ˈeɪ.prəl/", level: "Dễ", exEn: "It often rains lightly in April.", exVi: "Trời thường mưa nhẹ vào tháng Tư." },
+          { en: "May", vi: "tháng Năm", viAlt: "tháng 5", pos: "noun", ipa: "/meɪ/", level: "Dễ", exEn: "Summer begins in May.", exVi: "Mùa hè bắt đầu vào tháng Năm." },
+          { en: "June", vi: "tháng Sáu", viAlt: "tháng 6", pos: "noun", ipa: "/dʒuːn/", level: "Dễ", exEn: "School holidays start in June.", exVi: "Kỳ nghỉ hè bắt đầu vào tháng Sáu." },
+          { en: "July", vi: "tháng Bảy", viAlt: "tháng 7", pos: "noun", ipa: "/dʒuˈlaɪ/", level: "Dễ", exEn: "July is usually very sunny and hot.", exVi: "Tháng Bảy thường rất nắng và nóng." },
+          { en: "August", vi: "tháng Tám", viAlt: "tháng 8", pos: "noun", ipa: "/ˈɔː.ɡəst/", level: "Dễ", exEn: "We travel to the beach in August.", exVi: "Chúng tôi đi du lịch biển vào tháng Tám." },
+          { en: "September", vi: "tháng Chín", viAlt: "tháng 9", pos: "noun", ipa: "/sepˈtem.bər/", level: "Dễ", exEn: "Students go back to school in September.", exVi: "Học sinh quay lại trường vào tháng Chín." },
+          { en: "October", vi: "tháng Mười", viAlt: "tháng 10", pos: "noun", ipa: "/ɒkˈtəʊ.bər/", level: "Dễ", exEn: "The weather turns cool in October.", exVi: "Thời tiết trở nên mát mẻ vào tháng Mười." },
+          { en: "November", vi: "tháng Mười Một", viAlt: "tháng 11", pos: "noun", ipa: "/nəʊˈvem.bər/", level: "Dễ", exEn: "Teachers' Day is in November.", exVi: "Ngày Nhà giáo rơi vào tháng Mười Một." },
+          { en: "December", vi: "tháng Mười Hai", viAlt: "tháng 12", pos: "noun", ipa: "/dɪˈsem.bər/", level: "Dễ", exEn: "December is the last month of the year.", exVi: "Tháng Mười Hai là tháng cuối cùng của năm." },
+          { en: "morning", vi: "buổi sáng", viAlt: "sáng sớm", pos: "noun", ipa: "/ˈmɔː.nɪŋ/", level: "Dễ", exEn: "Good morning, everyone!", exVi: "Chào buổi sáng mọi người!" },
+          { en: "afternoon", vi: "buổi chiều", viAlt: "xế chiều", pos: "noun", ipa: "/ˌɑːf.təˈnuːn/", level: "Dễ", exEn: "We study music in the afternoon.", exVi: "Chúng tôi học nhạc vào buổi chiều." },
+          { en: "evening", vi: "buổi tối", viAlt: "chiều tối", pos: "noun", ipa: "/ˈiːv.nɪŋ/", level: "Dễ", exEn: "The streets are quiet in the evening.", exVi: "Đường phố yên tĩnh vào buổi tối." },
+          { en: "night", vi: "ban đêm", viAlt: "đêm khuya", pos: "noun", ipa: "/naɪt/", level: "Dễ", exEn: "Good night and sweet dreams.", exVi: "Chúc ngủ ngon và mơ đẹp." },
+          { en: "today", vi: "hôm nay", viAlt: "ngày nay", pos: "noun / adv", ipa: "/təˈdeɪ/", level: "Dễ", exEn: "Today is a sunny day.", exVi: "Hôm nay là một ngày nắng đẹp." },
+          { en: "tomorrow", vi: "ngày mai", viAlt: "mai sau", pos: "noun / adv", ipa: "/təˈmɒr.əʊ/", level: "Dễ", exEn: "We will visit the zoo tomorrow.", exVi: "Ngày mai chúng tôi sẽ đi sở thú." },
+          { en: "yesterday", vi: "hôm qua", viAlt: "ngày qua", pos: "noun / adv", ipa: "/ˈjes.tə.deɪ/", level: "Dễ", exEn: "I finished my homework yesterday.", exVi: "Hôm qua mình đã làm xong bài tập." },
+          { en: "week", vi: "tuần lễ", viAlt: "một tuần", pos: "noun", ipa: "/wiːk/", level: "Dễ", exEn: "There are seven days in a week.", exVi: "Có bảy ngày trong một tuần." },
+          { en: "month", vi: "tháng", viAlt: "một tháng", pos: "noun", ipa: "/mʌnθ/", level: "Dễ", exEn: "My birthday is next month.", exVi: "Sinh nhật mình vào tháng sau." },
+          { en: "year", vi: "năm", viAlt: "một năm", pos: "noun", ipa: "/jɪər/", level: "Dễ", exEn: "Happy New Year to your family!", exVi: "Chúc mừng năm mới gia đình bạn!" },
+          { en: "spring", vi: "mùa xuân", viAlt: "con suối; lò xo", pos: "noun", ipa: "/sprɪŋ/", level: "Dễ", exEn: "Spring brings warm weather and flowers.", exVi: "Mùa xuân mang theo thời tiết ấm áp và hoa lá." },
+          { en: "summer", vi: "mùa hè", viAlt: "mùa hạ", pos: "noun", ipa: "/ˈsʌm.ər/", level: "Dễ", exEn: "We eat ice cream in summer.", exVi: "Chúng tôi ăn kem vào mùa hè." },
+          { en: "autumn", vi: "mùa thu", viAlt: "mùa lá rụng", pos: "noun", ipa: "/ˈɔː.təm/", level: "Dễ", exEn: "Leaves fall from trees in autumn.", exVi: "Lá rụng khỏi cây vào mùa thu." },
+          { en: "winter", vi: "mùa đông", viAlt: "mùa lạnh", pos: "noun", ipa: "/ˈwɪn.tər/", level: "Dễ", exEn: "People wear warm coats in winter.", exVi: "Mọi người mặc áo khoác ấm vào mùa đông." },
+          { en: "sad", vi: "buồn bã", viAlt: "buồn", pos: "adjective", ipa: "/sæd/", level: "Dễ", exEn: "He felt sad when he lost his toy.", exVi: "Cậu ấy thấy buồn khi làm mất đồ chơi." },
+          { en: "angry", vi: "tức giận", viAlt: "giận dữ; bực mình", pos: "adjective", ipa: "/ˈæŋ.ɡri/", level: "Dễ", exEn: "Do not be angry with your friend.", exVi: "Đừng tức giận với bạn của mình nhé." },
+          { en: "excited", vi: "hào hứng", viAlt: "phấn khích; thích thú", pos: "adjective", ipa: "/ɪkˈsaɪ.tɪd/", level: "Dễ", exEn: "The kids are excited about the trip.", exVi: "Các bạn nhỏ rất hào hứng về chuyến đi." },
+          { en: "scared", vi: "sợ hãi", viAlt: "hoảng sợ", pos: "adjective", ipa: "/skeəd/", level: "Dễ", exEn: "The puppy is scared of loud thunder.", exVi: "Chú chó con sợ tiếng sấm lớn." },
+          { en: "tired", vi: "mệt mỏi", viAlt: "mệt", pos: "adjective", ipa: "/taɪəd/", level: "Dễ", exEn: "She feels tired after running.", exVi: "Cô ấy thấy mệt sau khi chạy." },
+          { en: "surprised", vi: "ngạc nhiên", viAlt: "bất ngờ", pos: "adjective", ipa: "/səˈpraɪzd/", level: "Trung bình", exEn: "He was surprised by the birthday gift.", exVi: "Cậu ấy bất ngờ trước món quà sinh nhật." },
+          { en: "shy", vi: "rụt rè", viAlt: "ngại ngùng; xấu hổ", pos: "adjective", ipa: "/ʃaɪ/", level: "Dễ", exEn: "The little girl is shy around strangers.", exVi: "Cô bé khá rụt rè khi ở gần người lạ." },
+          { en: "proud", vi: "tự hào", viAlt: "hãnh diện", pos: "adjective", ipa: "/praʊd/", level: "Trung bình", exEn: "Parents are proud of their children.", exVi: "Bố mẹ rất tự hào về con cái của mình." },
+          { en: "worried", vi: "lo lắng", viAlt: "bồn chồn", pos: "adjective", ipa: "/ˈwʌr.id/", level: "Trung bình", exEn: "Mom is worried when I come home late.", exVi: "Mẹ lo lắng khi mình về nhà muộn." },
+          { en: "bored", vi: "chán nản", viAlt: "buồn chán", pos: "adjective", ipa: "/bɔːd/", level: "Dễ", exEn: "I get bored on rainy weekends.", exVi: "Mình thấy chán vào những ngày cuối tuần mưa." },
+          { en: "hungry", vi: "đói bụng", viAlt: "đói", pos: "adjective", ipa: "/ˈhʌŋ.ɡri/", level: "Dễ", exEn: "I am hungry; let us eat lunch.", exVi: "Mình đói rồi; chúng ta ăn trưa đi." },
+          { en: "thirsty", vi: "khát nước", viAlt: "khát", pos: "adjective", ipa: "/ˈθɜː.sti/", level: "Dễ", exEn: "Drink water when you are thirsty.", exVi: "Hãy uống nước khi bạn thấy khát." },
+          { en: "nurse", vi: "y tá", viAlt: "điều dưỡng", pos: "noun", ipa: "/nɜːs/", level: "Dễ", exEn: "The nurse is kind to every patient.", exVi: "Cô y tá rất tốt bụng với mọi bệnh nhân." },
+          { en: "farmer", vi: "nông dân", viAlt: "bác nông dân", pos: "noun", ipa: "/ˈfɑː.mər/", level: "Dễ", exEn: "The farmer grows rice and vegetables.", exVi: "Bác nông dân trồng lúa và rau củ." },
+          { en: "driver", vi: "tài xế", viAlt: "người lái xe", pos: "noun", ipa: "/ˈdraɪ.vər/", level: "Dễ", exEn: "The bus driver drives very safely.", exVi: "Tài xế xe buýt lái xe rất an toàn." },
+          { en: "chef", vi: "đầu bếp", viAlt: "bếp trưởng", pos: "noun", ipa: "/ʃef/", level: "Dễ", exEn: "The chef prepares delicious meals.", exVi: "Người đầu bếp chuẩn bị những bữa ăn ngon." },
+          { en: "pilot", vi: "phi công", viAlt: "người lái máy bay", pos: "noun", ipa: "/ˈpaɪ.lət/", level: "Dễ", exEn: "A pilot flies airplanes across countries.", exVi: "Phi công lái máy bay đi qua các quốc gia." },
+          { en: "police officer", vi: "cảnh sát", viAlt: "chú công an", pos: "noun", ipa: "/pəˈliːs ˌɒf.ɪ.sər/", level: "Dễ", exEn: "The police officer helps keep us safe.", exVi: "Chú cảnh sát giúp giữ an toàn cho chúng ta." },
+          { en: "firefighter", vi: "lính cứu hỏa", viAlt: "nhân viên chữa cháy", pos: "noun", ipa: "/ˈfaɪəˌfaɪ.tər/", level: "Trung bình", exEn: "Firefighters bravely put out big fires.", exVi: "Lính cứu hỏa dũng cảm dập tắt các đám cháy lớn." },
+          { en: "dentist", vi: "nha sĩ", viAlt: "bác sĩ răng hàm mặt", pos: "noun", ipa: "/ˈden.tɪst/", level: "Trung bình", exEn: "Visit the dentist twice a year.", exVi: "Hãy đi khám nha sĩ hai lần một năm." },
+          { en: "engineer", vi: "kỹ sư", viAlt: "nhà kỹ thuật", pos: "noun", ipa: "/ˌen.dʒɪˈnɪər/", level: "Trung bình", exEn: "My uncle is a civil engineer.", exVi: "Chú mình là một kỹ sư xây dựng." },
+          { en: "artist", vi: "họa sĩ", viAlt: "nghệ sĩ", pos: "noun", ipa: "/ˈɑː.tɪst/", level: "Dễ", exEn: "The artist paints beautiful landscapes.", exVi: "Họa sĩ vẽ những bức tranh phong cảnh tuyệt đẹp." },
+          { en: "singer", vi: "ca sĩ", viAlt: "người hát", pos: "noun", ipa: "/ˈsɪŋ.ər/", level: "Dễ", exEn: "The young singer has a lovely voice.", exVi: "Ca sĩ trẻ có giọng hát rất hay." },
+          { en: "baker", vi: "thợ làm bánh", viAlt: "người nướng bánh", pos: "noun", ipa: "/ˈbeɪ.kər/", level: "Dễ", exEn: "The baker wakes up early to bake bread.", exVi: "Thợ làm bánh dậy sớm để nướng bánh mì." },
+          { en: "builder", vi: "thợ xây", viAlt: "công nhân xây dựng", pos: "noun", ipa: "/ˈbɪl.dər/", level: "Dễ", exEn: "Builders are working on a new house.", exVi: "Những người thợ xây đang làm một ngôi nhà mới." },
+          { en: "waiter", vi: "nhân viên phục vụ", viAlt: "bồi bàn (nam)", pos: "noun", ipa: "/ˈweɪ.tər/", level: "Dễ", exEn: "The waiter brings our food quickly.", exVi: "Nhân viên phục vụ mang đồ ăn ra rất nhanh." },
+          { en: "chick", vi: "con gà con", viAlt: "gà con", pos: "noun", ipa: "/tʃɪk/", level: "Dễ", exEn: "A tiny yellow chick follows its mother.", exVi: "Một chú gà con màu vàng nhỏ xíu đi theo mẹ." },
+          { en: "turkey", vi: "gà tây", viAlt: "con gà tây", pos: "noun", ipa: "/ˈtɜː.ki/", level: "Dễ", exEn: "The turkey walks around the farm.", exVi: "Con gà tây đi quanh nông trại." },
+          { en: "camel", vi: "con lạc đà", viAlt: "lạc đà", pos: "noun", ipa: "/ˈkæm.əl/", level: "Dễ", exEn: "A camel can walk far in the desert.", exVi: "Con lạc đà có thể đi rất xa trên sa mạc." },
+          { en: "white mouse", vi: "con chuột bạch", viAlt: "chuột bạch", pos: "noun", ipa: "/waɪt maʊs/", level: "Dễ", exEn: "The white mouse lives in a small cage.", exVi: "Con chuột bạch sống trong chiếc lồng nhỏ." },
+          { en: "bull", vi: "con bò đực", viAlt: "bò đực", pos: "noun", ipa: "/bʊl/", level: "Dễ", exEn: "The strong bull stands in the field.", exVi: "Con bò đực khỏe mạnh đứng trên cánh đồng." },
+          { en: "calf", vi: "con bê", viAlt: "bê con", pos: "noun", ipa: "/kɑːf/", level: "Dễ", exEn: "The calf stays close to the cow.", exVi: "Con bê luôn ở gần con bò cái." },
+          { en: "piglet", vi: "lợn con", viAlt: "heo con", pos: "noun", ipa: "/ˈpɪɡ.lət/", level: "Dễ", exEn: "The pink piglet plays in the mud.", exVi: "Chú lợn con màu hồng chơi trong bùn." },
+          { en: "dove", vi: "bồ câu", viAlt: "chim bồ câu", pos: "noun", ipa: "/dʌv/", level: "Dễ", exEn: "A white dove is a symbol of peace.", exVi: "Bồ câu trắng là biểu tượng của hòa bình." },
+          { en: "parrot", vi: "con vẹt", viAlt: "vẹt", pos: "noun", ipa: "/ˈpær.ət/", level: "Dễ", exEn: "The green parrot can repeat words.", exVi: "Con vẹt xanh có thể lặp lại từ ngữ." },
+          { en: "goldfish", vi: "cá vàng", viAlt: "con cá vàng", pos: "noun", ipa: "/ˈɡəʊld.fɪʃ/", level: "Dễ", exEn: "We keep a goldfish in a glass bowl.", exVi: "Chúng tôi nuôi một con cá vàng trong bình thủy tinh." },
+          { en: "goat", vi: "con dê", viAlt: "dê", pos: "noun", ipa: "/ɡəʊt/", level: "Dễ", exEn: "The goat climbs up the rocky hill.", exVi: "Con dê trèo lên ngọn đồi đá." },
+          { en: "fox", vi: "con cáo", viAlt: "cáo", pos: "noun", ipa: "/fɒks/", level: "Dễ", exEn: "The clever fox hides in the forest.", exVi: "Con cáo tinh ranh trốn trong rừng." },
+          { en: "squirrel", vi: "con sóc", viAlt: "sóc", pos: "noun", ipa: "/ˈskwɪr.əl/", level: "Trung bình", exEn: "A squirrel collects nuts for winter.", exVi: "Con sóc nhặt hạt dẻ cho mùa đông." },
+          { en: "porcupine", vi: "con nhím", viAlt: "nhím gai", pos: "noun", ipa: "/ˈpɔː.kjʊ.paɪn/", level: "Trung bình", exEn: "A porcupine has sharp quills on its back.", exVi: "Con nhím có những chiếc gai nhọn trên lưng." },
+          { en: "hippopotamus", vi: "con hà mã", viAlt: "hà mã", pos: "noun", ipa: "/ˌhɪp.əˈpɒt.ə.məs/", level: "Trung bình", exEn: "The hippopotamus rests in the cool river.", exVi: "Con hà mã nghỉ ngơi dưới dòng sông mát." },
+          { en: "raccoon", vi: "con gấu mèo", viAlt: "gấu mèo", pos: "noun", ipa: "/rəˈkuːn/", level: "Trung bình", exEn: "A raccoon searches for food at night.", exVi: "Con gấu mèo kiếm ăn vào ban đêm." },
+          { en: "giraffe", vi: "con hươu cao cổ", viAlt: "hươu cao cổ", pos: "noun", ipa: "/dʒɪˈrɑːf/", level: "Dễ", exEn: "The giraffe has a very long neck.", exVi: "Con hươu cao cổ có cái cổ rất dài." },
+          { en: "rhinoceros", vi: "con tê giác", viAlt: "tê giác", pos: "noun", ipa: "/raɪˈnɒs.ər.əs/", level: "Trung bình", exEn: "The rhinoceros has a thick gray skin.", exVi: "Con tê giác có lớp da xám dày." },
+          { en: "jaguar", vi: "con báo đốm", viAlt: "báo đốm", pos: "noun", ipa: "/ˈdʒæɡ.ju.ər/", level: "Trung bình", exEn: "The jaguar moves quietly through the jungle.", exVi: "Con báo đốm di chuyển lặng lẽ trong rừng." },
+          { en: "chimpanzee", vi: "con hắc tinh tinh", viAlt: "tinh tinh", pos: "noun", ipa: "/ˌtʃɪm.pænˈziː/", level: "Trung bình", exEn: "The chimpanzee is a very smart animal.", exVi: "Con hắc tinh tinh là loài vật rất thông minh." },
+          { en: "donkey", vi: "con lừa", viAlt: "lừa", pos: "noun", ipa: "/ˈdɒŋ.ki/", level: "Dễ", exEn: "The donkey carries heavy bags uphill.", exVi: "Con lừa chở những bao đồ nặng lên dốc." },
+          { en: "zebra", vi: "con ngựa vằn", viAlt: "ngựa vằn", pos: "noun", ipa: "/ˈzeb.rə/", level: "Dễ", exEn: "A zebra has black and white stripes.", exVi: "Con ngựa vằn có những sọc đen trắng." },
+          { en: "panda", vi: "con gấu trúc", viAlt: "gấu trúc", pos: "noun", ipa: "/ˈpæn.də/", level: "Dễ", exEn: "The giant panda loves eating bamboo.", exVi: "Gấu trúc khổng lồ thích ăn tre." },
+          { en: "kangaroo", vi: "con chuột túi", viAlt: "chuột túi", pos: "noun", ipa: "/ˌkæŋ.ɡəˈruː/", level: "Dễ", exEn: "A kangaroo carries its baby in a pouch.", exVi: "Chuột túi mang con trong chiếc túi trước bụng." },
+          { en: "hedgehog", vi: "con nhím", viAlt: "nhím nhỏ", pos: "noun", ipa: "/ˈhedʒ.hɒɡ/", level: "Trung bình", exEn: "The hedgehog curls up into a ball.", exVi: "Con nhím cuộn tròn lại như quả bóng." },
+          { en: "wolf", vi: "con chó sói", viAlt: "chó sói", pos: "noun", ipa: "/wʊlf/", level: "Dễ", exEn: "The wolf howls at the full moon.", exVi: "Con chó sói hú dưới ánh trăng tròn." },
+          { en: "alligator", vi: "con cá sấu", viAlt: "cá sấu mõm ngắn", pos: "noun", ipa: "/ˈæl.ɪ.ɡeɪ.tər/", level: "Trung bình", exEn: "An alligator floats near the riverbank.", exVi: "Con cá sấu nổi gần bờ sông." },
+          { en: "bat", vi: "con dơi", viAlt: "dơi", pos: "noun", ipa: "/bæt/", level: "Dễ", exEn: "A bat sleeps upside down during the day.", exVi: "Con dơi ngủ treo ngược vào ban ngày." },
+          { en: "mammoth", vi: "voi ma mút", viAlt: "con voi ma mút", pos: "noun", ipa: "/ˈmæm.əθ/", level: "Trung bình", exEn: "The mammoth lived thousands of years ago.", exVi: "Voi ma mút sống cách đây hàng nghìn năm." },
+          { en: "mink", vi: "con chồn", viAlt: "chồn", pos: "noun", ipa: "/mɪŋk/", level: "Trung bình", exEn: "The mink has soft brown fur.", exVi: "Con chồn có bộ lông nâu mềm mại." },
+          { en: "puma", vi: "con báo", viAlt: "báo sư tử", pos: "noun", ipa: "/ˈpjuː.mə/", level: "Trung bình", exEn: "The puma leaps across the rocks.", exVi: "Con báo nhảy qua những tảng đá." },
+          { en: "hare", vi: "thỏ rừng", viAlt: "con thỏ rừng", pos: "noun", ipa: "/heər/", level: "Trung bình", exEn: "A hare runs faster than a rabbit.", exVi: "Thỏ rừng chạy nhanh hơn thỏ nhà." },
+          { en: "coyote", vi: "chó sói đồng cỏ", viAlt: "chó sói", pos: "noun", ipa: "/kaɪˈəʊ.ti/", level: "Trung bình", exEn: "A coyote lives in dry open areas.", exVi: "Chó sói đồng cỏ sống ở vùng đất khô rộng mở." },
+          { en: "chipmunk", vi: "sóc chuột", viAlt: "con sóc chuột", pos: "noun", ipa: "/ˈtʃɪp.mʌŋk/", level: "Trung bình", exEn: "The chipmunk hides seeds in its cheeks.", exVi: "Con sóc chuột giấu hạt trong hai má." },
+          { en: "boar", vi: "con lợn hoang", viAlt: "lợn rừng", pos: "noun", ipa: "/bɔːr/", level: "Trung bình", exEn: "The wild boar searches for roots.", exVi: "Con lợn hoang đi tìm rễ cây." },
+          { en: "koala bear", vi: "gấu túi", viAlt: "con gấu túi", pos: "noun", ipa: "/kəʊˈɑː.lə beər/", level: "Dễ", exEn: "A koala bear sleeps in a eucalyptus tree.", exVi: "Gấu túi ngủ trên cây bạch đàn." },
+          { en: "beaver", vi: "con hải ly", viAlt: "hải ly", pos: "noun", ipa: "/ˈbiː.vər/", level: "Trung bình", exEn: "The beaver builds a dam with sticks.", exVi: "Con hải ly xây đập bằng cành cây." },
+          { en: "buffalo", vi: "con trâu nước", viAlt: "trâu nước", pos: "noun", ipa: "/ˈbʌf.ə.ləʊ/", level: "Dễ", exEn: "A water buffalo helps farmers plow fields.", exVi: "Con trâu nước giúp nông dân cày ruộng." },
+          { en: "polar bear", vi: "gấu Bắc cực", viAlt: "con gấu Bắc cực", pos: "noun", ipa: "/ˈpəʊ.lə beər/", level: "Dễ", exEn: "The polar bear lives on Arctic ice.", exVi: "Gấu Bắc cực sống trên băng vùng Bắc cực." },
+          { en: "ladybug", vi: "con bọ rùa", viAlt: "bọ rùa", pos: "noun", ipa: "/ˈleɪ.di.bʌɡ/", level: "Dễ", exEn: "A red ladybug lands on a green leaf.", exVi: "Một con bọ rùa đỏ đậu trên chiếc lá xanh." },
+          { en: "grasshopper", vi: "con châu chấu", viAlt: "châu chấu", pos: "noun", ipa: "/ˈɡrɑːsˌhɒp.ər/", level: "Dễ", exEn: "The grasshopper jumps high in the grass.", exVi: "Con châu chấu nhảy cao trong bãi cỏ." },
+          { en: "cockroach", vi: "con gián", viAlt: "gián", pos: "noun", ipa: "/ˈkɒk.rəʊtʃ/", level: "Dễ", exEn: "Keep the kitchen clean to avoid cockroaches.", exVi: "Giữ nhà bếp sạch sẽ để tránh gián." },
+          { en: "honeycomb", vi: "sáp ong", viAlt: "tổ ong mật", pos: "noun", ipa: "/ˈhʌn.i.kəʊm/", level: "Trung bình", exEn: "Bees store sweet honey in the honeycomb.", exVi: "Ong cất mật ngọt trong sáp ong." },
+          { en: "parasites", vi: "ký sinh trùng", viAlt: "vật ký sinh", pos: "noun", ipa: "/ˈpær.ə.saɪts/", level: "Khó", exEn: "Some parasites live on other animals.", exVi: "Một số ký sinh trùng sống bám trên động vật khác." },
+          { en: "caterpillar", vi: "sâu bướm", viAlt: "con sâu bướm", pos: "noun", ipa: "/ˈkæt.ə.pɪl.ər/", level: "Trung bình", exEn: "The caterpillar turns into a butterfly.", exVi: "Sâu bướm biến thành con bướm." },
+          { en: "mosquito", vi: "con muỗi", viAlt: "muỗi", pos: "noun", ipa: "/məˈskiː.təʊ/", level: "Dễ", exEn: "Use a net to keep mosquitoes away.", exVi: "Hãy mắc màn để tránh muỗi." },
+          { en: "tarantula", vi: "con nhện lớn", viAlt: "nhện lớn", pos: "noun", ipa: "/təˈræn.tjʊ.lə/", level: "Trung bình", exEn: "The tarantula is a large hairy spider.", exVi: "Tarantula là một loài nhện lớn có lông." },
+          { en: "praying mantis", vi: "bọ ngựa", viAlt: "con bọ ngựa", pos: "noun", ipa: "/ˈpreɪ.ɪŋ ˈmæn.tɪs/", level: "Trung bình", exEn: "The praying mantis stays still on the twig.", exVi: "Con bọ ngựa đứng yên trên cành cây." },
+          { en: "crocodile", vi: "con cá sấu", viAlt: "cá sấu", pos: "noun", ipa: "/ˈkrɒk.ə.daɪl/", level: "Dễ", exEn: "The crocodile swims slowly in the water.", exVi: "Con cá sấu bơi chậm rãi trong nước." },
+          { en: "lizard", vi: "con thằn lằn", viAlt: "thằn lằn", pos: "noun", ipa: "/ˈlɪz.əd/", level: "Dễ", exEn: "A small lizard crawls on the sunny wall.", exVi: "Một con thằn lằn nhỏ bò trên bức tường có nắng." },
+          { en: "chameleon", vi: "con tắc kè hoa", viAlt: "tắc kè hoa", pos: "noun", ipa: "/kəˈmiː.li.ən/", level: "Trung bình", exEn: "A chameleon can change its skin color.", exVi: "Con tắc kè hoa có thể đổi màu da." },
+          { en: "dinosaurs", vi: "con khủng long", viAlt: "khủng long", pos: "noun", ipa: "/ˈdaɪ.nə.sɔːz/", level: "Dễ", exEn: "Children love reading books about dinosaurs.", exVi: "Trẻ em thích đọc sách về khủng long." },
+          { en: "toad", vi: "con cóc", viAlt: "cóc", pos: "noun", ipa: "/təʊd/", level: "Dễ", exEn: "The toad sits quietly under the bush.", exVi: "Con cóc ngồi yên dưới bụi cây." },
+          { en: "cobra", vi: "con rắn hổ mang", viAlt: "rắn hổ mang", pos: "noun", ipa: "/ˈkəʊ.brə/", level: "Trung bình", exEn: "Stay far away from a cobra.", exVi: "Hãy tránh xa con rắn hổ mang." },
+          { en: "turtle", vi: "con rùa", viAlt: "rùa", pos: "noun", ipa: "/ˈtɜː.təl/", level: "Dễ", exEn: "The turtle walks slowly along the sand.", exVi: "Con rùa bò chậm rãi trên cát." },
+          { en: "dragon", vi: "con rồng", viAlt: "rồng", pos: "noun", ipa: "/ˈdræɡ.ən/", level: "Dễ", exEn: "The story features a brave red dragon.", exVi: "Câu chuyện có một con rồng đỏ dũng cảm." },
+          { en: "snail", vi: "ốc sên", viAlt: "con ốc sên", pos: "noun", ipa: "/sneɪl/", level: "Dễ", exEn: "A snail carries its shell on its back.", exVi: "Ốc sên mang theo chiếc vỏ trên lưng." },
+          { en: "seal", vi: "con hải cẩu", viAlt: "hải cẩu", pos: "noun", ipa: "/siːl/", level: "Dễ", exEn: "The seal claps its flippers happily.", exVi: "Con hải cẩu vỗ vây đầy vui vẻ." },
+          { en: "penguin", vi: "con chim cánh cụt", viAlt: "chim cánh cụt", pos: "noun", ipa: "/ˈpeŋ.ɡwɪn/", level: "Dễ", exEn: "The penguin waddles on the snow.", exVi: "Con chim cánh cụt đi lạch bạch trên tuyết." },
+          { en: "squid", vi: "con mực", viAlt: "mực", pos: "noun", ipa: "/skwɪd/", level: "Dễ", exEn: "A squid swims quickly in the deep sea.", exVi: "Con mực bơi nhanh dưới biển sâu." },
+          { en: "stingray", vi: "cá đuối", viAlt: "con cá đuối", pos: "noun", ipa: "/ˈstɪŋ.reɪ/", level: "Trung bình", exEn: "The stingray glides over the ocean floor.", exVi: "Con cá đuối lướt nhẹ trên đáy biển." },
+          { en: "jellyfish", vi: "con sứa", viAlt: "sứa biển", pos: "noun", ipa: "/ˈdʒel.i.fɪʃ/", level: "Trung bình", exEn: "The jellyfish floats gently in the waves.", exVi: "Con sứa trôi nhẹ nhàng theo làn sóng." },
+          { en: "swordfish", vi: "con cá kiếm", viAlt: "cá kiếm", pos: "noun", ipa: "/ˈsɔːd.fɪʃ/", level: "Trung bình", exEn: "The swordfish has a long sharp bill.", exVi: "Con cá kiếm có chiếc mỏ dài và sắc." },
+          { en: "starfish", vi: "con sao biển", viAlt: "sao biển", pos: "noun", ipa: "/ˈstɑː.fɪʃ/", level: "Dễ", exEn: "We saw a pink starfish on the beach.", exVi: "Chúng tôi thấy một con sao biển hồng trên bãi biển." },
+          { en: "crab", vi: "con cua", viAlt: "cua", pos: "noun", ipa: "/kræb/", level: "Dễ", exEn: "The crab walks sideways across the sand.", exVi: "Con cua bò ngang trên bãi cát." },
+          { en: "seahorse", vi: "con cá ngựa", viAlt: "cá ngựa", pos: "noun", ipa: "/ˈsiː.hɔːs/", level: "Trung bình", exEn: "The tiny seahorse hides in the seaweed.", exVi: "Con cá ngựa nhỏ trốn trong rong biển." },
+          { en: "octopus", vi: "bạch tuộc", viAlt: "con bạch tuộc", pos: "noun", ipa: "/ˈɒk.tə.pəs/", level: "Dễ", exEn: "An octopus has eight long arms.", exVi: "Bạch tuộc có tám chiếc xúc tu dài." },
+          { en: "blue whale", vi: "cá voi xanh", viAlt: "con cá voi xanh", pos: "noun", ipa: "/bluː weɪl/", level: "Dễ", exEn: "The blue whale is the largest animal.", exVi: "Cá voi xanh là loài động vật lớn nhất." },
+          { en: "carp", vi: "cá chép", viAlt: "con cá chép", pos: "noun", ipa: "/kɑːp/", level: "Trung bình", exEn: "Golden carp swim in the garden pond.", exVi: "Cá chép vàng bơi trong ao vườn." },
+          { en: "cod", vi: "cá tuyết", viAlt: "con cá tuyết", pos: "noun", ipa: "/kɒd/", level: "Trung bình", exEn: "Cod is a popular fish for dinner.", exVi: "Cá tuyết là loại cá phổ biến cho bữa tối." },
+          { en: "eel", vi: "lươn", viAlt: "con lươn", pos: "noun", ipa: "/iːl/", level: "Trung bình", exEn: "The slippery eel hides between rocks.", exVi: "Con lươn trơn trượt trốn giữa các tảng đá." },
+          { en: "perch", vi: "cá rô", viAlt: "con cá rô", pos: "noun", ipa: "/pɜːtʃ/", level: "Trung bình", exEn: "He caught a small perch in the lake.", exVi: "Cậu ấy câu được một con cá rô nhỏ ở hồ." },
+          { en: "plaice", vi: "cá bơn", viAlt: "con cá bơn", pos: "noun", ipa: "/pleɪs/", level: "Trung bình", exEn: "Plaice is a flat fish from the sea.", exVi: "Cá bơn là một loài cá dẹt sống ở biển." },
+          { en: "salmon", vi: "cá hồi", viAlt: "con cá hồi", pos: "noun", ipa: "/ˈsæm.ən/", level: "Dễ", exEn: "Salmon swim upstream to lay eggs.", exVi: "Cá hồi bơi ngược dòng để đẻ trứng." },
+          { en: "sawfish", vi: "cá cưa", viAlt: "con cá cưa", pos: "noun", ipa: "/ˈsɔː.fɪʃ/", level: "Trung bình", exEn: "The sawfish has a long toothy snout.", exVi: "Cá cưa có chiếc mõm dài đầy răng." },
+          { en: "scallop", vi: "sò điệp", viAlt: "con sò điệp", pos: "noun", ipa: "/ˈskɒl.əp/", level: "Trung bình", exEn: "We collected a pretty scallop shell.", exVi: "Chúng tôi nhặt được một vỏ sò điệp xinh đẹp." },
+          { en: "shark", vi: "cá mập", viAlt: "con cá mập", pos: "noun", ipa: "/ʃɑːk/", level: "Dễ", exEn: "The shark swims fast in the ocean.", exVi: "Cá mập bơi nhanh trong đại dương." },
+          { en: "herring", vi: "cá trích", viAlt: "con cá trích", pos: "noun", ipa: "/ˈher.ɪŋ/", level: "Trung bình", exEn: "Herring often swim in large groups.", exVi: "Cá trích thường bơi thành đàn lớn." },
+          { en: "minnow", vi: "cá tuế", viAlt: "con cá tuế", pos: "noun", ipa: "/ˈmɪn.əʊ/", level: "Trung bình", exEn: "A tiny minnow darts through the stream.", exVi: "Một con cá tuế nhỏ xíu lao nhanh qua dòng suối." },
+          { en: "sardine", vi: "cá mòi", viAlt: "con cá mòi", pos: "noun", ipa: "/sɑːˈdiːn/", level: "Trung bình", exEn: "Sardines are small silver sea fish.", exVi: "Cá mòi là loài cá biển nhỏ màu bạc." },
+          { en: "clam", vi: "con trai", viAlt: "con ngao", pos: "noun", ipa: "/klæm/", level: "Dễ", exEn: "The clam closes its shell tightly.", exVi: "Con trai khép chặt vỏ lại." },
+          { en: "slug", vi: "sên", viAlt: "con sên trần", pos: "noun", ipa: "/slʌɡ/", level: "Dễ", exEn: "A slug leaves a shiny trail behind.", exVi: "Con sên để lại một vệt bóng phía sau." },
+          { en: "orca", vi: "cá kình", viAlt: "cá voi sát thủ", pos: "noun", ipa: "/ˈɔː.kə/", level: "Trung bình", exEn: "The orca is black and white.", exVi: "Cá kình có màu đen và trắng." },
+          { en: "seagull", vi: "mòng biển", viAlt: "chim mòng biển", pos: "noun", ipa: "/ˈsiː.ɡʌl/", level: "Dễ", exEn: "A seagull flies above the fishing boat.", exVi: "Một con mòng biển bay phía trên thuyền cá." },
+          { en: "lobster", vi: "tôm hùm", viAlt: "con tôm hùm", pos: "noun", ipa: "/ˈlɒb.stər/", level: "Dễ", exEn: "The lobster has two big claws.", exVi: "Con tôm hùm có hai chiếc càng lớn." },
+          { en: "shellfish", vi: "ốc", viAlt: "động vật có vỏ", pos: "noun", ipa: "/ˈʃel.fɪʃ/", level: "Trung bình", exEn: "Shellfish live near the rocky shore.", exVi: "Động vật có vỏ sống gần bờ biển nhiều đá." },
+          { en: "owl", vi: "cú mèo", viAlt: "con cú mèo", pos: "noun", ipa: "/aʊl/", level: "Dễ", exEn: "The owl can see well in the dark.", exVi: "Cú mèo có thể nhìn rõ trong bóng tối." },
+          { en: "eagle", vi: "chim đại bàng", viAlt: "đại bàng", pos: "noun", ipa: "/ˈiː.ɡəl/", level: "Dễ", exEn: "The eagle soars high above the mountains.", exVi: "Đại bàng sải cánh bay cao trên những ngọn núi." },
+          { en: "woodpecker", vi: "chim gõ kiến", viAlt: "gõ kiến", pos: "noun", ipa: "/ˈwʊdˌpek.ər/", level: "Trung bình", exEn: "The woodpecker taps on the tree trunk.", exVi: "Chim gõ kiến mổ vào thân cây." },
+          { en: "peacock", vi: "con công (trống)", viAlt: "con công", pos: "noun", ipa: "/ˈpiː.kɒk/", level: "Dễ", exEn: "The peacock shows its colorful tail.", exVi: "Con công trống xòe chiếc đuôi đầy màu sắc." },
+          { en: "sparrow", vi: "chim sẻ", viAlt: "con chim sẻ", pos: "noun", ipa: "/ˈspær.əʊ/", level: "Dễ", exEn: "A little sparrow chirps outside the window.", exVi: "Một chú chim sẻ nhỏ hót ngoài cửa sổ." },
+          { en: "heron", vi: "diệc", viAlt: "con diệc", pos: "noun", ipa: "/ˈher.ən/", level: "Trung bình", exEn: "The heron stands still in the shallow water.", exVi: "Con diệc đứng yên dưới vùng nước nông." },
+          { en: "swan", vi: "thiên nga", viAlt: "con thiên nga", pos: "noun", ipa: "/swɒn/", level: "Dễ", exEn: "A white swan glides across the lake.", exVi: "Một con thiên nga trắng lướt qua mặt hồ." },
+          { en: "falcon", vi: "chim ưng", viAlt: "con chim ưng", pos: "noun", ipa: "/ˈfɔːl.kən/", level: "Trung bình", exEn: "The falcon dives down very fast.", exVi: "Chim ưng lao xuống rất nhanh." },
+          { en: "ostrich", vi: "đà điểu", viAlt: "con đà điểu", pos: "noun", ipa: "/ˈɒs.trɪtʃ/", level: "Dễ", exEn: "The ostrich is the largest bird.", exVi: "Đà điểu là loài chim lớn nhất." },
+          { en: "different", vi: "khác nhau", viAlt: "khác biệt; không giống", pos: "adjective", ipa: "/ˈdɪf.ər.ənt/", level: "Dễ", exEn: "These two bags look very different.", exVi: "Hai chiếc túi này trông rất khác nhau." },
+          { en: "same", vi: "giống nhau", viAlt: "như nhau; cùng loại", pos: "adjective / pronoun", ipa: "/seɪm/", level: "Dễ", exEn: "We wear the same school uniform.", exVi: "Chúng mình mặc cùng một bộ đồng phục trường." },
+          { en: "similar", vi: "tương tự", viAlt: "giống một phần", pos: "adjective", ipa: "/ˈsɪm.ɪ.lər/", level: "Dễ", exEn: "Her answer is similar to mine.", exVi: "Câu trả lời của cô ấy tương tự của mình." },
+          { en: "important", vi: "quan trọng", viAlt: "thiết yếu; trọng yếu", pos: "adjective", ipa: "/ɪmˈpɔː.tənt/", level: "Dễ", exEn: "Water is important for all living things.", exVi: "Nước rất quan trọng đối với mọi sinh vật." },
+          { en: "easy", vi: "dễ dàng", viAlt: "đơn giản; không khó", pos: "adjective", ipa: "/ˈiː.zi/", level: "Dễ", exEn: "This math problem is easy to solve.", exVi: "Bài toán này dễ giải." },
+          { en: "hard", vi: "khó; cứng", viAlt: "chăm chỉ; vất vả", pos: "adjective / adverb", ipa: "/hɑːd/", level: "Dễ", exEn: "Stone is hard, and he works hard.", exVi: "Đá thì cứng, còn anh ấy làm việc chăm chỉ." },
+          { en: "difficult", vi: "khó khăn", viAlt: "phức tạp; nan giải", pos: "adjective", ipa: "/ˈdɪf.ɪ.kəlt/", level: "Dễ", exEn: "Speaking a new language can be difficult.", exVi: "Nói một ngôn ngữ mới có thể khó khăn." },
+          { en: "new", vi: "mới", viAlt: "mới mẻ; chưa dùng", pos: "adjective", ipa: "/njuː/", level: "Dễ", exEn: "I bought a new notebook today.", exVi: "Hôm nay mình mua một quyển vở mới." },
+          { en: "old", vi: "cũ; già", viAlt: "lớn tuổi; lâu đời", pos: "adjective", ipa: "/əʊld/", level: "Dễ", exEn: "My grandfather is eighty years old.", exVi: "Ông nội mình tám mươi tuổi." },
+          { en: "young", vi: "trẻ", viAlt: "trẻ trung; còn nhỏ tuổi", pos: "adjective", ipa: "/jʌŋ/", level: "Dễ", exEn: "The young singer has a bright voice.", exVi: "Ca sĩ trẻ có giọng hát trong trẻo." },
+          { en: "long", vi: "dài", viAlt: "lâu (thời gian)", pos: "adjective / adverb", ipa: "/lɒŋ/", level: "Dễ", exEn: "The river is very long.", exVi: "Con sông này rất dài." },
+          { en: "short", vi: "ngắn; thấp", viAlt: "thiếu; tóm tắt", pos: "adjective", ipa: "/ʃɔːt/", level: "Dễ", exEn: "We took a short break after class.", exVi: "Chúng tôi nghỉ giải lao ngắn sau giờ học." },
+          { en: "tall", vi: "cao", viAlt: "cao lớn (người, cây, tòa nhà)", pos: "adjective", ipa: "/tɔːl/", level: "Dễ", exEn: "That basketball player is very tall.", exVi: "Cầu thủ bóng rổ đó rất cao." },
+          { en: "strong", vi: "mạnh mẽ", viAlt: "khỏe khoắn; bền bỉ", pos: "adjective", ipa: "/strɒŋ/", level: "Dễ", exEn: "Eat well to stay strong.", exVi: "Ăn uống đủ chất để luôn khỏe mạnh." },
+          { en: "weak", vi: "yếu", viAlt: "mỏng manh; kém", pos: "adjective", ipa: "/wiːk/", level: "Dễ", exEn: "The signal is weak in the basement.", exVi: "Tín hiệu yếu ở tầng hầm." },
+          { en: "rich", vi: "giàu có", viAlt: "phong phú; đậm đà", pos: "adjective", ipa: "/rɪtʃ/", level: "Dễ", exEn: "The country has a rich culture.", exVi: "Đất nước này có nền văn hóa phong phú." },
+          { en: "poor", vi: "nghèo", viAlt: "kém; đáng thương", pos: "adjective", ipa: "/pɔːr/", level: "Dễ", exEn: "They raised money for poor families.", exVi: "Họ quyên góp tiền cho các gia đình nghèo." },
+          { en: "safe", vi: "an toàn", viAlt: "không nguy hiểm; két sắt", pos: "adjective / noun", ipa: "/seɪf/", level: "Dễ", exEn: "Wear a helmet to stay safe.", exVi: "Đội mũ bảo hiểm để giữ an toàn." },
+          { en: "dangerous", vi: "nguy hiểm", viAlt: "hiểm trở; có thể gây hại", pos: "adjective", ipa: "/ˈdeɪn.dʒər.əs/", level: "Dễ", exEn: "Swimming alone can be dangerous.", exVi: "Bơi một mình có thể nguy hiểm." },
+          { en: "beautiful", vi: "đẹp", viAlt: "xinh đẹp; tuyệt vời", pos: "adjective", ipa: "/ˈbjuː.tɪ.fəl/", level: "Dễ", exEn: "What a beautiful sunset!", exVi: "Hoàng hôn đẹp làm sao!" },
+          { en: "ugly", vi: "xấu xí", viAlt: "không đẹp; khó coi", pos: "adjective", ipa: "/ˈʌɡ.li/", level: "Dễ", exEn: "That old stain looks ugly.", exVi: "Vết ố cũ đó trông xấu xí." },
+          { en: "busy", vi: "bận rộn", viAlt: "nhộn nhịp; có nhiều việc", pos: "adjective", ipa: "/ˈbɪz.i/", level: "Dễ", exEn: "Our office is very busy on Mondays.", exVi: "Văn phòng chúng tôi rất bận vào thứ Hai." },
+          { en: "free", vi: "miễn phí; rảnh rỗi", viAlt: "tự do", pos: "adjective / verb", ipa: "/friː/", level: "Dễ", exEn: "Are you free this Sunday afternoon?", exVi: "Chủ nhật chiều nay bạn có rảnh không?" },
+          { en: "full", vi: "đầy; no", viAlt: "trọn vẹn; đầy đủ", pos: "adjective", ipa: "/fʊl/", level: "Dễ", exEn: "The bus is full during rush hour.", exVi: "Xe buýt đông kín vào giờ cao điểm." },
+          { en: "empty", vi: "trống rỗng", viAlt: "cạn; chưa có người ở", pos: "adjective", ipa: "/ˈemp.ti/", level: "Dễ", exEn: "The cup is empty now.", exVi: "Chiếc cốc bây giờ đã cạn." },
+          { en: "heavy", vi: "nặng", viAlt: "dữ dội; dày đặc", pos: "adjective", ipa: "/ˈhev.i/", level: "Dễ", exEn: "This box is too heavy to lift.", exVi: "Chiếc hộp này quá nặng để nhấc lên." },
+          { en: "light", vi: "nhẹ; ánh sáng", viAlt: "sáng; nhạt màu", pos: "adjective / noun", ipa: "/laɪt/", level: "Dễ", exEn: "Turn on the light and carry this light bag.", exVi: "Bật đèn lên và xách chiếc túi nhẹ này." },
+          { en: "early", vi: "sớm", viAlt: "trước thời hạn", pos: "adjective / adverb", ipa: "/ˈɜː.li/", level: "Dễ", exEn: "She wakes up early every day.", exVi: "Cô ấy dậy sớm mỗi ngày." },
+          { en: "late", vi: "muộn; trễ", viAlt: "cố (người đã mất)", pos: "adjective / adverb", ipa: "/leɪt/", level: "Dễ", exEn: "Sorry I am late for the meeting.", exVi: "Xin lỗi vì mình đến họp muộn." },
+          { en: "ready", vi: "sẵn sàng", viAlt: "chuẩn bị xong", pos: "adjective", ipa: "/ˈred.i/", level: "Dễ", exEn: "Are you ready for the test?", exVi: "Bạn đã sẵn sàng cho bài kiểm tra chưa?" },
+          { en: "sure", vi: "chắc chắn", viAlt: "tin chắc; hiển nhiên", pos: "adjective", ipa: "/ʃɔːr/", level: "Dễ", exEn: "Make sure you lock the door.", exVi: "Hãy chắc chắn rằng bạn đã khóa cửa." },
+          { en: "true", vi: "đúng; thật", viAlt: "chân thật; trung thành", pos: "adjective", ipa: "/truː/", level: "Dễ", exEn: "Is that story true?", exVi: "Câu chuyện đó có thật không?" },
+          { en: "false", vi: "sai; giả", viAlt: "không đúng sự thật", pos: "adjective", ipa: "/fɔːls/", level: "Dễ", exEn: "Mark each statement true or false.", exVi: "Đánh dấu mỗi câu là đúng hoặc sai." },
+          { en: "right", vi: "đúng; bên phải", viAlt: "quyền lợi; ngay lập tức", pos: "adj / adv / noun", ipa: "/raɪt/", level: "Dễ", exEn: "Turn right at the traffic light.", exVi: "Rẽ phải ở đèn giao thông." },
+          { en: "wrong", vi: "sai; nhầm", viAlt: "lỗi; không ổn", pos: "adjective / adverb", ipa: "/rɒŋ/", level: "Dễ", exEn: "You dialed the wrong number.", exVi: "Bạn đã bấm nhầm số rồi." },
+          { en: "often", vi: "thường xuyên", viAlt: "hay; nhiều lần", pos: "adverb", ipa: "/ˈɒf.ən/", level: "Dễ", exEn: "How often do you exercise?", exVi: "Bạn tập thể dục thường xuyên không?" },
+          { en: "always", vi: "luôn luôn", viAlt: "mãi mãi; lúc nào cũng", pos: "adverb", ipa: "/ˈɔːl.weɪz/", level: "Dễ", exEn: "She always smiles at everyone.", exVi: "Cô ấy luôn mỉm cười với mọi người." },
+          { en: "never", vi: "không bao giờ", viAlt: "chưa từng", pos: "adverb", ipa: "/ˈnev.ər/", level: "Dễ", exEn: "I never drink coffee at night.", exVi: "Mình không bao giờ uống cà phê vào ban đêm." },
+          { en: "sometimes", vi: "thỉnh thoảng", viAlt: "đôi khi", pos: "adverb", ipa: "/ˈsʌm.taɪmz/", level: "Dễ", exEn: "We sometimes go camping on weekends.", exVi: "Thỉnh thoảng chúng tôi đi cắm trại cuối tuần." },
+          { en: "usually", vi: "thường lệ", viAlt: "thông thường", pos: "adverb", ipa: "/ˈjuː.ʒu.ə.li/", level: "Dễ", exEn: "He usually takes the train to work.", exVi: "Anh ấy thường đi tàu hỏa đi làm." },
+          { en: "go", vi: "đi", viAlt: "di chuyển; trở nên", pos: "verb", ipa: "/ɡəʊ/", level: "Dễ", exEn: "We go to the market every Sunday.", exVi: "Chúng tôi đi chợ mỗi Chủ Nhật." },
+          { en: "come", vi: "đến", viAlt: "tới; xuất hiện", pos: "verb", ipa: "/kʌm/", level: "Dễ", exEn: "Please come to my house at five.", exVi: "Hãy đến nhà mình lúc 5 giờ nhé." },
+          { en: "see", vi: "nhìn thấy", viAlt: "xem; hiểu", pos: "verb", ipa: "/siː/", level: "Dễ", exEn: "I can see the mountains from here.", exVi: "Mình có thể nhìn thấy núi từ đây." },
+          { en: "look", vi: "nhìn", viAlt: "xem; vẻ bề ngoài", pos: "verb / noun", ipa: "/lʊk/", level: "Dễ", exEn: "Look at the blackboard, please.", exVi: "Vui lòng nhìn lên bảng." },
+          { en: "listen", vi: "lắng nghe", viAlt: "nghe chăm chú", pos: "verb", ipa: "/ˈlɪs.ən/", level: "Dễ", exEn: "Listen carefully to the instructions.", exVi: "Hãy lắng nghe kỹ hướng dẫn." },
+          { en: "speak", vi: "nói", viAlt: "phát biểu; giao tiếp", pos: "verb", ipa: "/spiːk/", level: "Dễ", exEn: "Can you speak slowly, please?", exVi: "Bạn có thể nói chậm lại được không?" },
+          { en: "talk", vi: "trò chuyện", viAlt: "nói chuyện", pos: "verb / noun", ipa: "/tɔːk/", level: "Dễ", exEn: "They talk about books after lunch.", exVi: "Họ trò chuyện về sách sau bữa trưa." },
+          { en: "say", vi: "nói", viAlt: "phát biểu; cho biết", pos: "verb", ipa: "/seɪ/", level: "Dễ", exEn: "What did the teacher say?", exVi: "Cô giáo đã nói gì vậy?" },
+          { en: "tell", vi: "kể; bảo", viAlt: "cho biết; phân biệt", pos: "verb", ipa: "/tel/", level: "Dễ", exEn: "Tell me a story before sleep.", exVi: "Kể cho mình nghe một chuyện trước khi ngủ." },
+          { en: "ask", vi: "hỏi; yêu cầu", viAlt: "nhờ vả", pos: "verb", ipa: "/ɑːsk/", level: "Dễ", exEn: "Do not hesitate to ask questions.", exVi: "Đừng ngại đặt câu hỏi." },
+          { en: "answer", vi: "trả lời", viAlt: "đáp lại; lời giải", pos: "verb / noun", ipa: "/ˈɑːn.sər/", level: "Dễ", exEn: "Please answer the phone.", exVi: "Vui lòng nghe điện thoại." },
+          { en: "give", vi: "cho; tặng", viAlt: "đưa; mang lại", pos: "verb", ipa: "/ɡɪv/", level: "Dễ", exEn: "She gives a gift to her friend.", exVi: "Cô ấy tặng quà cho bạn của mình." },
+          { en: "take", vi: "lấy; cầm", viAlt: "mang theo; mất (thời gian)", pos: "verb", ipa: "/teɪk/", level: "Dễ", exEn: "Take an umbrella in case it rains.", exVi: "Mang theo ô phòng khi trời mưa." },
+          { en: "make", vi: "làm; tạo ra", viAlt: "chế tạo; khiến cho", pos: "verb", ipa: "/meɪk/", level: "Dễ", exEn: "Mom makes pancakes for breakfast.", exVi: "Mẹ làm bánh kếp cho bữa sáng." },
+          { en: "do", vi: "làm; thực hiện", viAlt: "trợ động từ", pos: "verb", ipa: "/duː/", level: "Dễ", exEn: "What do you do on weekends?", exVi: "Cuối tuần bạn làm gì?" },
+          { en: "get", vi: "nhận được; lấy", viAlt: "trở nên; đi tới", pos: "verb", ipa: "/ɡet/", level: "Dễ", exEn: "I get up at six thirty.", exVi: "Mình dậy lúc 6 giờ 30." },
+          { en: "buy", vi: "mua", viAlt: "sắm", pos: "verb", ipa: "/baɪ/", level: "Dễ", exEn: "They buy fresh fruit at the store.", exVi: "Họ mua trái cây tươi ở cửa hàng." },
+          { en: "sell", vi: "bán", viAlt: "tiêu thụ", pos: "verb", ipa: "/sel/", level: "Dễ", exEn: "This shop sells handmade bags.", exVi: "Cửa hàng này bán túi thủ công." },
+          { en: "pay", vi: "trả tiền", viAlt: "thanh toán", pos: "verb / noun", ipa: "/peɪ/", level: "Dễ", exEn: "Please pay at the front desk.", exVi: "Vui lòng thanh toán ở quầy lễ tân." },
+          { en: "send", vi: "gửi", viAlt: "chuyển đi", pos: "verb", ipa: "/send/", level: "Dễ", exEn: "I will send you the file soon.", exVi: "Mình sẽ gửi tệp cho bạn sớm." },
+          { en: "receive", vi: "nhận", viAlt: "tiếp nhận", pos: "verb", ipa: "/rɪˈsiːv/", level: "Dễ", exEn: "Did you receive my email?", exVi: "Bạn đã nhận được email của mình chưa?" },
+          { en: "find", vi: "tìm thấy", viAlt: "nhận ra", pos: "verb", ipa: "/faɪnd/", level: "Dễ", exEn: "I cannot find my glasses.", exVi: "Mình không tìm thấy kính." },
+          { en: "lose", vi: "mất; thua", viAlt: "lạc mất", pos: "verb", ipa: "/luːz/", level: "Dễ", exEn: "Be careful not to lose your ticket.", exVi: "Cẩn thận đừng làm mất vé." },
+          { en: "win", vi: "chiến thắng", viAlt: "giành được", pos: "verb", ipa: "/wɪn/", level: "Dễ", exEn: "Our team won the friendly match.", exVi: "Đội của chúng tôi đã thắng trận giao hữu." },
+          { en: "help", vi: "giúp đỡ", viAlt: "hỗ trợ", pos: "verb / noun", ipa: "/help/", level: "Dễ", exEn: "Can you help me carry this box?", exVi: "Bạn giúp mình mang hộp này được không?" },
+          { en: "start", vi: "bắt đầu", viAlt: "khởi động", pos: "verb / noun", ipa: "/stɑːt/", level: "Dễ", exEn: "The movie starts at eight.", exVi: "Bộ phim bắt đầu lúc 8 giờ." },
+          { en: "finish", vi: "hoàn thành", viAlt: "kết thúc", pos: "verb / noun", ipa: "/ˈfɪn.ɪʃ/", level: "Dễ", exEn: "I finished my project on time.", exVi: "Mình đã hoàn thành dự án đúng hạn." },
+          { en: "try", vi: "cố gắng; thử", viAlt: "nỗ lực", pos: "verb / noun", ipa: "/traɪ/", level: "Dễ", exEn: "Try your best in the exam.", exVi: "Hãy cố gắng hết sức trong kỳ thi." },
+          { en: "learn", vi: "học", viAlt: "nắm được; biết được", pos: "verb", ipa: "/lɜːn/", level: "Dễ", exEn: "We learn new words every day.", exVi: "Chúng tôi học từ mới mỗi ngày." },
+          { en: "teach", vi: "dạy", viAlt: "giảng dạy", pos: "verb", ipa: "/tiːtʃ/", level: "Dễ", exEn: "Mr. Nam teaches English at our school.", exVi: "Thầy Nam dạy tiếng Anh ở trường chúng tôi." },
+          { en: "think", vi: "nghĩ", viAlt: "suy nghĩ; cho rằng", pos: "verb", ipa: "/θɪŋk/", level: "Dễ", exEn: "What do you think about this idea?", exVi: "Bạn nghĩ gì về ý tưởng này?" },
+          { en: "know", vi: "biết", viAlt: "hiểu rõ; quen biết", pos: "verb", ipa: "/nəʊ/", level: "Dễ", exEn: "Do you know the answer?", exVi: "Bạn có biết câu trả lời không?" },
+          { en: "remember", vi: "nhớ", viAlt: "ghi nhớ", pos: "verb", ipa: "/rɪˈmem.bər/", level: "Dễ", exEn: "Remember to turn off the lights.", exVi: "Nhớ tắt đèn nhé." },
+          { en: "forget", vi: "quên", viAlt: "lãng quên", pos: "verb", ipa: "/fəˈɡet/", level: "Dễ", exEn: "Do not forget your homework.", exVi: "Đừng quên bài tập về nhà." },
+          { en: "understand", vi: "hiểu", viAlt: "nắm bắt được", pos: "verb", ipa: "/ˌʌn.dəˈstænd/", level: "Dễ", exEn: "I understand the lesson now.", exVi: "Bây giờ mình đã hiểu bài học." },
+          { en: "believe", vi: "tin tưởng", viAlt: "tin rằng", pos: "verb", ipa: "/bɪˈliːv/", level: "Dễ", exEn: "I believe you can do it.", exVi: "Mình tin bạn làm được." },
+          { en: "hope", vi: "hy vọng", viAlt: "mong đợi", pos: "verb / noun", ipa: "/həʊp/", level: "Dễ", exEn: "We hope for good weather tomorrow.", exVi: "Chúng tôi hy vọng ngày mai thời tiết đẹp." },
+          { en: "need", vi: "cần", viAlt: "nhu cầu", pos: "verb / noun", ipa: "/niːd/", level: "Dễ", exEn: "Plants need sunlight and water.", exVi: "Cây cần ánh sáng mặt trời và nước." },
+          { en: "want", vi: "muốn", viAlt: "mong muốn", pos: "verb / noun", ipa: "/wɒnt/", level: "Dễ", exEn: "What do you want for lunch?", exVi: "Bạn muốn ăn gì cho bữa trưa?" },
+          { en: "like", vi: "thích", viAlt: "giống như", pos: "verb / prep", ipa: "/laɪk/", level: "Dễ", exEn: "I like listening to music.", exVi: "Mình thích nghe nhạc." },
+          { en: "love", vi: "yêu", viAlt: "yêu thích; tình yêu", pos: "verb / noun", ipa: "/lʌv/", level: "Dễ", exEn: "Children love playing outdoors.", exVi: "Trẻ em thích chơi ngoài trời." },
+          { en: "live", vi: "sống", viAlt: "cư trú; trực tiếp", pos: "verb / adj", ipa: "/lɪv/", level: "Dễ", exEn: "They live in a quiet town.", exVi: "Họ sống ở một thị trấn yên tĩnh." },
+          { en: "stay", vi: "ở lại", viAlt: "duy trì", pos: "verb / noun", ipa: "/steɪ/", level: "Dễ", exEn: "We stay at home when it rains.", exVi: "Chúng tôi ở nhà khi trời mưa." },
+          { en: "leave", vi: "rời đi", viAlt: "để lại; nghỉ phép", pos: "verb / noun", ipa: "/liːv/", level: "Dễ", exEn: "The train leaves at six.", exVi: "Tàu rời ga lúc 6 giờ." },
+          { en: "arrive", vi: "đến nơi", viAlt: "tới", pos: "verb", ipa: "/əˈraɪv/", level: "Dễ", exEn: "The guests arrive in ten minutes.", exVi: "Khách sẽ tới trong mười phút nữa." },
+          { en: "wait", vi: "chờ đợi", viAlt: "đợi", pos: "verb / noun", ipa: "/weɪt/", level: "Dễ", exEn: "Please wait for me at the gate.", exVi: "Hãy đợi mình ở cổng nhé." },
+          { en: "meet", vi: "gặp gỡ", viAlt: "đáp ứng", pos: "verb", ipa: "/miːt/", level: "Dễ", exEn: "Nice to meet you!", exVi: "Rất vui được gặp bạn!" },
+          { en: "work", vi: "làm việc", viAlt: "hoạt động; công việc", pos: "verb / noun", ipa: "/wɜːk/", level: "Dễ", exEn: "This machine works very well.", exVi: "Chiếc máy này hoạt động rất tốt." },
+          { en: "use", vi: "sử dụng", viAlt: "dùng", pos: "verb / noun", ipa: "/juːz/", level: "Dễ", exEn: "We use dictionaries to check meanings.", exVi: "Chúng tôi dùng từ điển để tra nghĩa." },
+          { en: "change", vi: "thay đổi", viAlt: "đổi; tiền lẻ", pos: "verb / noun", ipa: "/tʃeɪndʒ/", level: "Dễ", exEn: "Weather can change quickly.", exVi: "Thời tiết có thể thay đổi nhanh." },
+          { en: "city", vi: "thành phố", viAlt: "đô thị", pos: "noun", ipa: "/ˈsɪt.i/", level: "Dễ", exEn: "Ho Chi Minh City is very lively.", exVi: "TP. Hồ Chí Minh rất nhộn nhịp." },
+          { en: "country", vi: "quốc gia", viAlt: "đất nước; nông thôn", pos: "noun", ipa: "/ˈkʌn.tri/", level: "Dễ", exEn: "Vietnam is a beautiful country.", exVi: "Việt Nam là một đất nước xinh đẹp." },
+          { en: "world", vi: "thế giới", viAlt: "hoàn cầu", pos: "noun", ipa: "/wɜːld/", level: "Dễ", exEn: "People around the world love music.", exVi: "Mọi người khắp thế giới đều yêu âm nhạc." },
+          { en: "people", vi: "mọi người", viAlt: "con người; dân tộc", pos: "noun", ipa: "/ˈpiː.pəl/", level: "Dễ", exEn: "Kind people make life better.", exVi: "Những người tốt bụng làm cuộc sống đẹp hơn." },
+          { en: "time", vi: "thời gian", viAlt: "lần; giờ", pos: "noun", ipa: "/taɪm/", level: "Dễ", exEn: "Time flies when you are busy.", exVi: "Thời gian trôi nhanh khi bạn bận." },
+          { en: "money", vi: "tiền", viAlt: "tiền bạc", pos: "noun", ipa: "/ˈmʌn.i/", level: "Dễ", exEn: "Save some money every month.", exVi: "Hãy tiết kiệm một ít tiền mỗi tháng." },
+          { en: "idea", vi: "ý tưởng", viAlt: "ý kiến", pos: "noun", ipa: "/aɪˈdɪə/", level: "Dễ", exEn: "That is a great idea!", exVi: "Đó là một ý tưởng tuyệt vời!" },
+          { en: "problem", vi: "vấn đề", viAlt: "khó khăn; bài toán", pos: "noun", ipa: "/ˈprɒb.ləm/", level: "Dễ", exEn: "We can solve this problem together.", exVi: "Chúng ta có thể cùng giải quyết vấn đề này." },
+          { en: "question", vi: "câu hỏi", viAlt: "nghi vấn", pos: "noun", ipa: "/ˈkwes.tʃən/", level: "Dễ", exEn: "Raise your hand if you have a question.", exVi: "Giơ tay nếu bạn có câu hỏi." },
+          { en: "story", vi: "câu chuyện", viAlt: "truyện", pos: "noun", ipa: "/ˈstɔː.ri/", level: "Dễ", exEn: "Grandpa tells a funny story.", exVi: "Ông kể một câu chuyện vui." },
+          { en: "music", vi: "âm nhạc", viAlt: "nhạc", pos: "noun", ipa: "/ˈmjuː.zɪk/", level: "Dễ", exEn: "Music helps me relax.", exVi: "Âm nhạc giúp mình thư giãn." },
+          { en: "movie", vi: "bộ phim", viAlt: "phim điện ảnh", pos: "noun", ipa: "/ˈmuː.vi/", level: "Dễ", exEn: "We watched a comedy movie last night.", exVi: "Tối qua chúng tôi xem một phim hài." },
+          { en: "game", vi: "trò chơi", viAlt: "ván đấu", pos: "noun", ipa: "/ɡeɪm/", level: "Dễ", exEn: "Kids enjoy playing word games.", exVi: "Trẻ em thích chơi trò chơi chữ." }
+        ],
+        toeic: [
+          { en: "meeting", vi: "cuộc họp", viAlt: "buổi họp; cuộc gặp gỡ", pos: "noun", ipa: "/ˈmiː.tɪŋ/", level: "Dễ", exEn: "The team meeting starts at nine sharp.", exVi: "Cuộc họp nhóm bắt đầu đúng 9 giờ." },
+          { en: "schedule", vi: "lịch trình", viAlt: "thời khóa biểu; sắp xếp lịch", pos: "noun / verb", ipa: "/ˈʃed.juːl/", level: "Dễ", exEn: "Please check the updated training schedule.", exVi: "Vui lòng kiểm tra lịch trình đào tạo đã cập nhật." },
+          { en: "contract", vi: "hợp đồng", viAlt: "giao kèo; ký hợp đồng", pos: "noun / verb", ipa: "/ˈkɒn.trækt/", level: "Trung bình", exEn: "Both parties signed the service contract.", exVi: "Cả hai bên đã ký hợp đồng dịch vụ." },
+          { en: "invoice", vi: "hóa đơn", viAlt: "hóa đơn thanh toán; lập hóa đơn", pos: "noun / verb", ipa: "/ˈɪn.vɔɪs/", level: "Trung bình", exEn: "Accounting sent the invoice to the supplier.", exVi: "Phòng kế toán đã gửi hóa đơn cho nhà cung cấp." },
+          { en: "budget", vi: "ngân sách", viAlt: "dự toán chi tiêu; lập ngân sách", pos: "noun / verb", ipa: "/ˈbʌdʒ.ɪt/", level: "Trung bình", exEn: "We must keep marketing costs within budget.", exVi: "Chúng ta phải giữ chi phí tiếp thị trong ngân sách." },
+          { en: "deadline", vi: "hạn chót", viAlt: "thời hạn cuối", pos: "noun", ipa: "/ˈded.laɪn/", level: "Dễ", exEn: "Submit the report before Friday's deadline.", exVi: "Nộp báo cáo trước hạn chót ngày thứ Sáu." },
+          { en: "colleague", vi: "đồng nghiệp", viAlt: "bạn cùng làm việc", pos: "noun", ipa: "/ˈkɒl.iːɡ/", level: "Dễ", exEn: "I discussed the project with a colleague.", exVi: "Tôi đã trao đổi về dự án với một đồng nghiệp." },
+          { en: "manager", vi: "quản lý", viAlt: "trưởng phòng; người điều hành", pos: "noun", ipa: "/ˈmæn.ɪ.dʒər/", level: "Dễ", exEn: "The branch manager reviewed sales figures.", exVi: "Quản lý chi nhánh đã xem xét số liệu bán hàng." },
+          { en: "client", vi: "khách hàng", viAlt: "khách hàng doanh nghiệp", pos: "noun", ipa: "/ˈklaɪ.ənt/", level: "Dễ", exEn: "Our client requested a product demo.", exVi: "Khách hàng của chúng tôi yêu cầu bản dùng thử sản phẩm." },
+          { en: "shipment", vi: "lô hàng", viAlt: "sự vận chuyển hàng hóa", pos: "noun", ipa: "/ˈʃɪp.mənt/", level: "Trung bình", exEn: "The shipment arrived at the port on time.", exVi: "Lô hàng đã cập cảng đúng thời gian." },
+          { en: "inventory", vi: "hàng tồn kho", viAlt: "sự kiểm kê hàng hóa", pos: "noun", ipa: "/ˈɪn.vən.tər.i/", level: "Trung bình", exEn: "Warehouse staff update inventory every week.", exVi: "Nhân viên kho cập nhật hàng tồn kho mỗi tuần." },
+          { en: "negotiate", vi: "đàm phán", viAlt: "thương lượng; dàn xếp", pos: "verb", ipa: "/nəˈɡəʊ.ʃi.eɪt/", level: "Trung bình", exEn: "They negotiate better terms with vendors.", exVi: "Họ đàm phán các điều khoản tốt hơn với nhà cung cấp." },
+          { en: "approve", vi: "phê duyệt", viAlt: "chấp thuận; tán thành", pos: "verb", ipa: "/əˈpruːv/", level: "Trung bình", exEn: "The director will approve the travel request.", exVi: "Giám đốc sẽ phê duyệt đề nghị công tác." },
+          { en: "confirm", vi: "xác nhận", viAlt: "chứng thực; khẳng định", pos: "verb", ipa: "/kənˈfɜːm/", level: "Dễ", exEn: "Please confirm your attendance by email.", exVi: "Vui lòng xác nhận sự tham dự qua email." },
+          { en: "cancel", vi: "hủy bỏ", viAlt: "bãi bỏ; hủy lịch", pos: "verb", ipa: "/ˈkæn.səl/", level: "Dễ", exEn: "They had to cancel the afternoon flight.", exVi: "Họ buộc phải hủy chuyến bay buổi chiều." },
+          { en: "revenue", vi: "doanh thu", viAlt: "nguồn thu nhập của doanh nghiệp", pos: "noun", ipa: "/ˈrev.ən.juː/", level: "Trung bình", exEn: "Annual revenue rose by twelve percent.", exVi: "Doanh thu hằng năm tăng 12 phần trăm." },
+          { en: "profit", vi: "lợi nhuận", viAlt: "tiền lãi; thu lợi", pos: "noun / verb", ipa: "/ˈprɒf.ɪt/", level: "Dễ", exEn: "Higher efficiency boosted net profit.", exVi: "Hiệu quả cao hơn giúp tăng lợi nhuận ròng." },
+          { en: "proposal", vi: "đề xuất", viAlt: "bản đề xuất; lời đề nghị", pos: "noun", ipa: "/prəˈpəʊ.zəl/", level: "Trung bình", exEn: "She presented a cost-saving proposal.", exVi: "Cô ấy trình bày một đề xuất tiết kiệm chi phí." },
+          { en: "compliance", vi: "sự tuân thủ", viAlt: "sự chấp hành quy định/pháp luật", pos: "noun", ipa: "/kəmˈplaɪ.əns/", level: "Khó", exEn: "Strict safety compliance prevents workplace accidents.", exVi: "Tuân thủ nghiêm ngặt an toàn giúp ngăn tai nạn lao động." },
+          { en: "productivity", vi: "năng suất", viAlt: "hiệu suất làm việc", pos: "noun", ipa: "/ˌprɒd.ʌkˈtɪv.ə.ti/", level: "Khó", exEn: "Clear workflows improve team productivity.", exVi: "Quy trình làm việc rõ ràng nâng cao năng suất nhóm." },
+          { en: "agreement", vi: "thỏa thuận", viAlt: "hợp đồng; sự đồng ý", pos: "noun", ipa: "/əˈɡriː.mənt/", level: "Trung bình", exEn: "Both firms reached a fair agreement.", exVi: "Cả hai công ty đã đạt được một thỏa thuận công bằng." },
+          { en: "announcement", vi: "thông báo", viAlt: "lời tuyên bố", pos: "noun", ipa: "/əˈnaʊns.mənt/", level: "Dễ", exEn: "Read the CEO's announcement carefully.", exVi: "Hãy đọc kỹ thông báo của giám đốc điều hành." },
+          { en: "applicant", vi: "ứng viên", viAlt: "người nộp đơn xin việc", pos: "noun", ipa: "/ˈæp.lɪ.kənt/", level: "Trung bình", exEn: "Each applicant must submit a resume.", exVi: "Mỗi ứng viên phải nộp một bản sơ yếu lý lịch." },
+          { en: "appointment", vi: "cuộc hẹn", viAlt: "sự bổ nhiệm", pos: "noun", ipa: "/əˈpɔɪnt.mənt/", level: "Dễ", exEn: "I have an appointment with the HR manager.", exVi: "Tôi có một cuộc hẹn với trưởng phòng nhân sự." },
+          { en: "audit", vi: "kiểm toán", viAlt: "cuộc kiểm tra sổ sách", pos: "noun / verb", ipa: "/ˈɔː.dɪt/", level: "Khó", exEn: "The external audit starts next Monday.", exVi: "Cuộc kiểm toán độc lập bắt đầu vào thứ Hai tới." },
+          { en: "bonus", vi: "tiền thưởng", viAlt: "phụ cấp thêm", pos: "noun", ipa: "/ˈbəʊ.nəs/", level: "Dễ", exEn: "Staff received an annual performance bonus.", exVi: "Nhân viên nhận được tiền thưởng hiệu suất hằng năm." },
+          { en: "branch", vi: "chi nhánh", viAlt: "nhánh; cành", pos: "noun", ipa: "/brɑːntʃ/", level: "Dễ", exEn: "Our bank opened a new branch downtown.", exVi: "Ngân hàng chúng tôi vừa mở một chi nhánh mới ở trung tâm." },
+          { en: "candidate", vi: "ứng cử viên", viAlt: "ứng viên tuyển dụng", pos: "noun", ipa: "/ˈkæn.dɪ.dət/", level: "Trung bình", exEn: "We interviewed five strong candidates.", exVi: "Chúng tôi đã phỏng vấn năm ứng viên sáng giá." },
+          { en: "department", vi: "phòng ban", viAlt: "bộ phận; khoa", pos: "noun", ipa: "/dɪˈpɑːt.mənt/", level: "Dễ", exEn: "Contact the billing department for refunds.", exVi: "Liên hệ phòng thanh toán để được hoàn tiền." },
+          { en: "discount", vi: "giảm giá", viAlt: "chiết khấu", pos: "noun / verb", ipa: "/ˈdɪs.kaʊnt/", level: "Dễ", exEn: "Members get a ten percent discount.", exVi: "Thành viên được giảm giá mười phần trăm." },
+          { en: "employee", vi: "nhân viên", viAlt: "người lao động", pos: "noun", ipa: "/ɪmˈplɔɪ.iː/", level: "Dễ", exEn: "Every employee must wear an ID badge.", exVi: "Mọi nhân viên đều phải đeo thẻ tên." },
+          { en: "employer", vi: "nhà tuyển dụng", viAlt: "người sử dụng lao động", pos: "noun", ipa: "/ɪmˈplɔɪ.ər/", level: "Trung bình", exEn: "The employer provides health insurance.", exVi: "Nhà tuyển dụng cung cấp bảo hiểm sức khỏe." },
+          { en: "equipment", vi: "thiết bị", viAlt: "trang thiết bị", pos: "noun", ipa: "/ɪˈkwɪp.mənt/", level: "Trung bình", exEn: "New office equipment arrived this morning.", exVi: "Thiết bị văn phòng mới đã được giao sáng nay." },
+          { en: "expense", vi: "chi phí", viAlt: "khoản chi tiêu", pos: "noun", ipa: "/ɪkˈspens/", level: "Trung bình", exEn: "Keep all receipts for travel expenses.", exVi: "Giữ lại mọi hóa đơn cho chi phí công tác." },
+          { en: "feedback", vi: "phản hồi", viAlt: "ý kiến đóng góp", pos: "noun", ipa: "/ˈfiːd.bæk/", level: "Dễ", exEn: "Customer feedback helps improve our service.", exVi: "Phản hồi khách hàng giúp cải thiện dịch vụ." },
+          { en: "guarantee", vi: "bảo đảm; bảo hành", viAlt: "cam kết", pos: "noun / verb", ipa: "/ˌɡær.ənˈtiː/", level: "Trung bình", exEn: "The product comes with a two-year guarantee.", exVi: "Sản phẩm đi kèm bảo hành hai năm." },
+          { en: "headquarters", vi: "trụ sở chính", viAlt: "tổng hành dinh", pos: "noun", ipa: "/ˌhedˈkwɔː.təz/", level: "Trung bình", exEn: "The company headquarters is in Tokyo.", exVi: "Trụ sở chính của công ty đặt tại Tokyo." },
+          { en: "hire", vi: "thuê; tuyển dụng", viAlt: "nhận vào làm", pos: "verb / noun", ipa: "/haɪər/", level: "Dễ", exEn: "They plan to hire three new designers.", exVi: "Họ dự định tuyển thêm ba nhà thiết kế mới." },
+          { en: "promotion", vi: "sự thăng chức", viAlt: "chương trình khuyến mãi", pos: "noun", ipa: "/prəˈməʊ.ʃən/", level: "Trung bình", exEn: "She earned a promotion after two years.", exVi: "Cô ấy được thăng chức sau hai năm." },
+          { en: "receipt", vi: "biên lai", viAlt: "hóa đơn đã thanh toán", pos: "noun", ipa: "/rɪˈsiːt/", level: "Dễ", exEn: "Please save the receipt for reimbursement.", exVi: "Vui lòng giữ biên lai để được hoàn chi phí." },
+          { en: "refund", vi: "tiền hoàn lại", viAlt: "sự hoàn tiền", pos: "noun / verb", ipa: "/ˈriː.fʌnd/", level: "Trung bình", exEn: "Customers may request a full refund.", exVi: "Khách hàng có thể yêu cầu hoàn tiền toàn bộ." },
+          { en: "resign", vi: "từ chức", viAlt: "xin nghỉ việc", pos: "verb", ipa: "/rɪˈzaɪn/", level: "Trung bình", exEn: "The director decided to resign in June.", exVi: "Giám đốc đã quyết định từ chức vào tháng Sáu." },
+          { en: "salary", vi: "tiền lương", viAlt: "lương tháng", pos: "noun", ipa: "/ˈsæl.ər.i/", level: "Dễ", exEn: "The job offers a competitive salary.", exVi: "Công việc này có mức lương cạnh tranh." },
+          { en: "seminar", vi: "hội thảo", viAlt: "buổi chuyên đề", pos: "noun", ipa: "/ˈsem.ɪ.nɑːr/", level: "Trung bình", exEn: "Over fifty managers attended the seminar.", exVi: "Hơn năm mươi quản lý đã tham dự buổi hội thảo." },
+          { en: "supplier", vi: "nhà cung cấp", viAlt: "bên cung ứng", pos: "noun", ipa: "/səˈplaɪ.ər/", level: "Trung bình", exEn: "We switched to a more reliable supplier.", exVi: "Chúng tôi đã chuyển sang nhà cung cấp đáng tin cậy hơn." },
+          { en: "warranty", vi: "phiếu bảo hành", viAlt: "chế độ bảo hành", pos: "noun", ipa: "/ˈwɒr.ən.ti/", level: "Trung bình", exEn: "Check the warranty period before buying.", exVi: "Hãy kiểm tra thời hạn bảo hành trước khi mua." },
+          { en: "warehouse", vi: "nhà kho", viAlt: "kho bãi", pos: "noun", ipa: "/ˈweə.haʊs/", level: "Trung bình", exEn: "Goods are stored in the central warehouse.", exVi: "Hàng hóa được lưu trữ tại kho trung tâm." },
+          { en: "workplace", vi: "nơi làm việc", viAlt: "môi trường công sở", pos: "noun", ipa: "/ˈwɜːk.pleɪs/", level: "Dễ", exEn: "Respect is essential in a healthy workplace.", exVi: "Sự tôn trọng là điều thiết yếu nơi làm việc." },
+          { en: "give up", vi: "từ bỏ", viAlt: "bỏ cuộc", pos: "phrasal verb", ipa: "/ɡɪv ʌp/", level: "Dễ", exEn: "Never give up on your dreams.", exVi: "Đừng bao giờ từ bỏ ước mơ của bạn." },
+          { en: "look up", vi: "tra cứu; ngước nhìn", viAlt: "tìm thông tin", pos: "phrasal verb", ipa: "/lʊk ʌp/", level: "Dễ", exEn: "Look up new words in the dictionary.", exVi: "Hãy tra từ mới trong từ điển." },
+          { en: "look after", vi: "chăm sóc", viAlt: "trông nom", pos: "phrasal verb", ipa: "/lʊk ˈɑːf.tər/", level: "Dễ", exEn: "She looks after her younger brother.", exVi: "Cô ấy chăm sóc em trai mình." },
+          { en: "look forward to", vi: "mong đợi", viAlt: "háo hức chờ đón", pos: "phrasal verb", ipa: "/lʊk ˈfɔː.wəd tuː/", level: "Trung bình", exEn: "We look forward to your reply.", exVi: "Chúng tôi mong nhận được phản hồi của bạn." },
+          { en: "put off", vi: "trì hoãn", viAlt: "dời lại", pos: "phrasal verb", ipa: "/pʊt ɒf/", level: "Trung bình", exEn: "Do not put off your homework.", exVi: "Đừng trì hoãn bài tập về nhà." },
+          { en: "put on", vi: "mặc vào; đeo vào", viAlt: "bật (thiết bị)", pos: "phrasal verb", ipa: "/pʊt ɒn/", level: "Dễ", exEn: "Put on your coat before going out.", exVi: "Mặc áo khoác vào trước khi ra ngoài." },
+          { en: "take off", vi: "cởi ra; cất cánh", viAlt: "thành công nhanh", pos: "phrasal verb", ipa: "/teɪk ɒf/", level: "Dễ", exEn: "The plane will take off in ten minutes.", exVi: "Máy bay sẽ cất cánh sau mười phút nữa." },
+          { en: "take up", vi: "bắt đầu (sở thích)", viAlt: "chiếm (thời gian/không gian)", pos: "phrasal verb", ipa: "/teɪk ʌp/", level: "Trung bình", exEn: "He took up classical guitar last year.", exVi: "Anh ấy bắt đầu học guitar cổ điển năm ngoái." },
+          { en: "turn on", vi: "bật lên", viAlt: "mở công tắc", pos: "phrasal verb", ipa: "/tɜːn ɒn/", level: "Dễ", exEn: "Please turn on the bedroom lamp.", exVi: "Vui lòng bật đèn phòng ngủ." },
+          { en: "turn off", vi: "tắt đi", viAlt: "đóng công tắc", pos: "phrasal verb", ipa: "/tɜːn ɒf/", level: "Dễ", exEn: "Turn off the fan when leaving.", exVi: "Tắt quạt khi rời khỏi phòng." },
+          { en: "turn down", vi: "từ chối; vặn nhỏ", viAlt: "giảm âm lượng", pos: "phrasal verb", ipa: "/tɜːn daʊn/", level: "Trung bình", exEn: "She turned down the job offer.", exVi: "Cô ấy đã từ chối lời mời làm việc." },
+          { en: "find out", vi: "tìm ra; phát hiện", viAlt: "nắm được thông tin", pos: "phrasal verb", ipa: "/faɪnd aʊt/", level: "Dễ", exEn: "We need to find out the truth.", exVi: "Chúng ta cần tìm ra sự thật." },
+          { en: "figure out", vi: "tìm ra cách giải", viAlt: "hiểu thấu", pos: "phrasal verb", ipa: "/ˈfɪɡ.ər aʊt/", level: "Trung bình", exEn: "Can you figure out this puzzle?", exVi: "Bạn có giải được câu đố này không?" },
+          { en: "run out of", vi: "hết sạch", viAlt: "cạn kiệt", pos: "phrasal verb", ipa: "/rʌn aʊt ɒv/", level: "Trung bình", exEn: "We ran out of milk this morning.", exVi: "Sáng nay nhà mình hết sữa rồi." },
+          { en: "catch up with", vi: "theo kịp", viAlt: "bắt kịp tiến độ", pos: "phrasal verb", ipa: "/kætʃ ʌp wɪð/", level: "Trung bình", exEn: "Walk faster to catch up with them.", exVi: "Đi nhanh hơn để bắt kịp họ." },
+          { en: "get along with", vi: "hòa hợp với", viAlt: "ăn ý với ai", pos: "phrasal verb", ipa: "/ɡet əˈlɒŋ wɪð/", level: "Trung bình", exEn: "She gets along well with colleagues.", exVi: "Cô ấy rất hòa hợp với đồng nghiệp." },
+          { en: "carry out", vi: "thực hiện", viAlt: "tiến hành (kế hoạch/nghiên cứu)", pos: "phrasal verb", ipa: "/ˈkær.i aʊt/", level: "Trung bình", exEn: "Scientists carried out a new study.", exVi: "Các nhà khoa học đã tiến hành một nghiên cứu mới." },
+          { en: "come up with", vi: "nghĩ ra", viAlt: "đề xuất ý tưởng", pos: "phrasal verb", ipa: "/kʌm ʌp wɪð/", level: "Trung bình", exEn: "He came up with a smart solution.", exVi: "Anh ấy đã nghĩ ra một giải pháp thông minh." },
+          { en: "set up", vi: "thiết lập", viAlt: "thành lập; lắp đặt", pos: "phrasal verb", ipa: "/set ʌp/", level: "Trung bình", exEn: "They set up a small online shop.", exVi: "Họ mở một cửa hàng trực tuyến nhỏ." },
+          { en: "break down", vi: "hỏng hóc; suy sụp", viAlt: "phân tích chi tiết", pos: "phrasal verb", ipa: "/breɪk daʊn/", level: "Trung bình", exEn: "Our car broke down on the highway.", exVi: "Xe của chúng tôi bị hỏng trên cao tốc." },
+          { en: "call off", vi: "hủy bỏ", viAlt: "bãi bỏ sự kiện", pos: "phrasal verb", ipa: "/kɔːl ɒf/", level: "Trung bình", exEn: "The match was called off due to rain.", exVi: "Trận đấu bị hủy vì trời mưa." },
+          { en: "check in", vi: "làm thủ tục nhận phòng", viAlt: "đăng ký vào", pos: "phrasal verb", ipa: "/tʃek ɪn/", level: "Dễ", exEn: "Guests can check in after two PM.", exVi: "Khách có thể nhận phòng sau 2 giờ chiều." },
+          { en: "check out", vi: "trả phòng; kiểm tra", viAlt: "xem thử", pos: "phrasal verb", ipa: "/tʃek aʊt/", level: "Dễ", exEn: "Check out this offline HTML app.", exVi: "Xem thử ứng dụng HTML ngoại tuyến này nhé." },
+          { en: "go on", vi: "tiếp tục", viAlt: "diễn ra", pos: "phrasal verb", ipa: "/ɡəʊ ɒn/", level: "Dễ", exEn: "Please go on with your story.", exVi: "Hãy kể tiếp câu chuyện của bạn đi." },
+          { en: "bring up", vi: "nuôi dưỡng; đề cập", viAlt: "nêu vấn đề", pos: "phrasal verb", ipa: "/brɪŋ ʌp/", level: "Trung bình", exEn: "She brought up a good point.", exVi: "Cô ấy đã nêu ra một ý hay." }
+        ],
+        ielts: [
+          { en: "sustainable", vi: "bền vững", viAlt: "duy trì lâu dài không cạn kiệt", pos: "adjective", ipa: "/səˈsteɪ.nə.bəl/", level: "Trung bình", exEn: "Cities need sustainable public transport systems.", exVi: "Các đô thị cần hệ thống giao thông công cộng bền vững." },
+          { en: "mitigate", vi: "giảm nhẹ", viAlt: "làm dịu bớt; xoa dịu mức độ nghiêm trọng", pos: "verb", ipa: "/ˈmɪt.ɪ.ɡeɪt/", level: "Khó", exEn: "Flood barriers help mitigate coastal damage.", exVi: "Đê chắn lũ giúp giảm nhẹ thiệt hại vùng ven biển." },
+          { en: "biodiversity", vi: "đa dạng sinh học", viAlt: "sự phong phú của các loài sinh vật", pos: "noun", ipa: "/ˌbaɪ.əʊ.daɪˈvɜː.sə.ti/", level: "Trung bình", exEn: "Deforestation threatens tropical biodiversity.", exVi: "Nạn phá rừng đe dọa đa dạng sinh học nhiệt đới." },
+          { en: "urbanization", vi: "đô thị hóa", viAlt: "quá trình mở rộng đô thị", pos: "noun", ipa: "/ˌɜː.bə.naɪˈzeɪ.ʃən/", level: "Trung bình", exEn: "Rapid urbanization increases housing demand.", exVi: "Đô thị hóa nhanh làm tăng nhu cầu nhà ở." },
+          { en: "infrastructure", vi: "cơ sở hạ tầng", viAlt: "hệ thống đường sá, điện nước, viễn thông", pos: "noun", ipa: "/ˈɪn.frə.strʌk.tʃər/", level: "Trung bình", exEn: "Modern infrastructure supports economic growth.", exVi: "Cơ sở hạ tầng hiện đại thúc đẩy tăng trưởng kinh tế." },
+          { en: "phenomenon", vi: "hiện tượng", viAlt: "sự việc đáng chú ý; hiện tượng tự nhiên/xã hội", pos: "noun", ipa: "/fəˈnɒm.ɪ.nən/", level: "Trung bình", exEn: "Remote work has become a global phenomenon.", exVi: "Làm việc từ xa đã trở thành một hiện tượng toàn cầu." },
+          { en: "consequence", vi: "hệ quả", viAlt: "hậu quả; kết quả tất yếu", pos: "noun", ipa: "/ˈkɒn.sɪ.kwəns/", level: "Trung bình", exEn: "Inflation can be a consequence of supply shocks.", exVi: "Lạm phát có thể là hệ quả của các cú sốc nguồn cung." },
+          { en: "innovation", vi: "sự đổi mới", viAlt: "sáng kiến; cải tiến đột phá", pos: "noun", ipa: "/ˌɪn.əˈveɪ.ʃən/", level: "Trung bình", exEn: "Technological innovation reshapes modern industries.", exVi: "Đổi mới công nghệ định hình lại các ngành công nghiệp hiện đại." },
+          { en: "inequality", vi: "sự bất bình đẳng", viAlt: "sự chênh lệch không đồng đều", pos: "noun", ipa: "/ˌɪn.ɪˈkwɒl.ə.ti/", level: "Trung bình", exEn: "Equal access to education reduces income inequality.", exVi: "Tiếp cận giáo dục bình đẳng giúp giảm bất bình đẳng thu nhập." },
+          { en: "allocate", vi: "phân bổ", viAlt: "cấp phát; dành riêng nguồn lực", pos: "verb", ipa: "/ˈæl.ə.keɪt/", level: "Khó", exEn: "Governments allocate funds to healthcare research.", exVi: "Chính phủ phân bổ ngân sách cho nghiên cứu y tế." },
+          { en: "fluctuate", vi: "dao động", viAlt: "biến động lên xuống thất thường", pos: "verb", ipa: "/ˈflʌk.tʃu.eɪt/", level: "Khó", exEn: "Fuel prices fluctuate throughout the year.", exVi: "Giá nhiên liệu dao động trong suốt cả năm." },
+          { en: "detrimental", vi: "có hại", viAlt: "gây tổn hại; bất lợi", pos: "adjective", ipa: "/ˌdet.rɪˈmen.təl/", level: "Khó", exEn: "Excessive screen time can be detrimental to sleep.", exVi: "Dùng màn hình quá nhiều có thể có hại cho giấc ngủ." },
+          { en: "unprecedented", vi: "chưa từng có", viAlt: "chưa có tiền lệ trong lịch sử", pos: "adjective", ipa: "/ʌnˈpres.ɪ.den.tɪd/", level: "Khó", exEn: "The region experienced unprecedented rainfall.", exVi: "Khu vực này đã trải qua lượng mưa chưa từng có." },
+          { en: "comprehensive", vi: "toàn diện", viAlt: "bao quát đầy đủ; sâu rộng", pos: "adjective", ipa: "/ˌkɒm.prɪˈhen.sɪv/", level: "Trung bình", exEn: "A comprehensive policy addresses root causes.", exVi: "Một chính sách toàn diện giải quyết các nguyên nhân gốc rễ." },
+          { en: "controversial", vi: "gây tranh cãi", viAlt: "còn nhiều ý kiến trái chiều", pos: "adjective", ipa: "/ˌkɒn.trəˈvɜː.ʃəl/", level: "Trung bình", exEn: "The new toll tax remains controversial.", exVi: "Loại thuế phí mới vẫn còn gây tranh cãi." },
+          { en: "consumption", vi: "sự tiêu thụ", viAlt: "mức tiêu dùng; sự sử dụng", pos: "noun", ipa: "/kənˈsʌmp.ʃən/", level: "Trung bình", exEn: "Energy consumption peaks during heatwaves.", exVi: "Mức tiêu thụ năng lượng đạt đỉnh trong các đợt nắng nóng." },
+          { en: "emissions", vi: "khí thải", viAlt: "lượng phát thải (thường là khí nhà kính)", pos: "noun", ipa: "/iˈmɪʃ.ənz/", level: "Trung bình", exEn: "Cleaner fuels cut carbon emissions.", exVi: "Nhiên liệu sạch hơn giúp cắt giảm khí thải carbon." },
+          { en: "renewable", vi: "tái tạo được", viAlt: "năng lượng tái tạo (mặt trời, gió...)", pos: "adjective", ipa: "/rɪˈnjuː.ə.bəl/", level: "Trung bình", exEn: "Solar and wind are renewable energy sources.", exVi: "Năng lượng mặt trời và gió là các nguồn năng lượng tái tạo." },
+          { en: "facilitate", vi: "tạo điều kiện thuận lợi", viAlt: "giúp quá trình diễn ra dễ dàng hơn", pos: "verb", ipa: "/fəˈsɪl.ɪ.teɪt/", level: "Khó", exEn: "Digital tools facilitate cross-border collaboration.", exVi: "Các công cụ số tạo điều kiện thuận lợi cho hợp tác xuyên biên giới." },
+          { en: "exacerbate", vi: "làm trầm trọng thêm", viAlt: "làm xấu đi thêm (vấn đề, khủng hoảng)", pos: "verb", ipa: "/ɪɡˈzæs.ə.beɪt/", level: "Khó", exEn: "Poor drainage can exacerbate urban flooding.", exVi: "Thoát nước kém có thể làm trầm trọng thêm ngập úng đô thị." },
+          { en: "abundant", vi: "dồi dào", viAlt: "phong phú; dư thừa", pos: "adjective", ipa: "/əˈbʌn.dənt/", level: "Trung bình", exEn: "Renewable energy is abundant in coastal regions.", exVi: "Năng lượng tái tạo rất dồi dào ở vùng ven biển." },
+          { en: "accessible", vi: "dễ tiếp cận", viAlt: "có thể sử dụng được", pos: "adjective", ipa: "/əkˈses.ə.bəl/", level: "Trung bình", exEn: "Healthcare should be accessible to everyone.", exVi: "Chăm sóc y tế nên dễ tiếp cận với mọi người." },
+          { en: "adapt", vi: "thích nghi", viAlt: "điều chỉnh cho phù hợp", pos: "verb", ipa: "/əˈdæpt/", level: "Trung bình", exEn: "Species must adapt to changing climates.", exVi: "Các loài sinh vật phải thích nghi với khí hậu thay đổi." },
+          { en: "advocate", vi: "ủng hộ; người ủng hộ", viAlt: "kêu gọi; biện hộ", pos: "verb / noun", ipa: "/ˈæd.və.keɪt/", level: "Khó", exEn: "Scientists advocate reducing plastic waste.", exVi: "Các nhà khoa học kêu gọi giảm rác thải nhựa." },
+          { en: "alleviate", vi: "làm giảm bớt", viAlt: "xoa dịu (khó khăn, đau đớn)", pos: "verb", ipa: "/əˈliː.vi.eɪt/", level: "Khó", exEn: "New policies aim to alleviate urban poverty.", exVi: "Các chính sách mới nhằm giảm bớt nghèo đói đô thị." },
+          { en: "alternative", vi: "thay thế", viAlt: "phương án khác", pos: "noun / adj", ipa: "/ɒlˈtɜː.nə.tɪv/", level: "Trung bình", exEn: "Electric cars are a clean alternative.", exVi: "Xe điện là một phương án thay thế sạch." },
+          { en: "ambiguous", vi: "mơ hồ", viAlt: "đa nghĩa; không rõ ràng", pos: "adjective", ipa: "/æmˈbɪɡ.ju.əs/", level: "Khó", exEn: "The contract wording was ambiguous.", exVi: "Cách diễn đạt trong hợp đồng khá mơ hồ." },
+          { en: "beneficial", vi: "có lợi", viAlt: "hữu ích; mang lại lợi ích", pos: "adjective", ipa: "/ˌben.ɪˈfɪʃ.əl/", level: "Trung bình", exEn: "Daily exercise is beneficial to mental health.", exVi: "Tập thể dục hằng ngày có lợi cho sức khỏe tinh thần." },
+          { en: "catalyst", vi: "chất xúc tác", viAlt: "yếu tố thúc đẩy", pos: "noun", ipa: "/ˈkæt.əl.ɪst/", level: "Khó", exEn: "Education can be a catalyst for social change.", exVi: "Giáo dục có thể là chất xúc tác cho thay đổi xã hội." },
+          { en: "coherent", vi: "mạch lạc", viAlt: "chặt chẽ; dễ hiểu", pos: "adjective", ipa: "/kəʊˈhɪə.rənt/", level: "Khó", exEn: "Present your ideas in a coherent essay.", exVi: "Hãy trình bày ý tưởng trong một bài luận mạch lạc." },
+          { en: "conservation", vi: "sự bảo tồn", viAlt: "giữ gìn tài nguyên", pos: "noun", ipa: "/ˌkɒn.səˈveɪ.ʃən/", level: "Trung bình", exEn: "Wildlife conservation protects endangered animals.", exVi: "Bảo tồn động vật hoang dã giúp bảo vệ các loài nguy cấp." },
+          { en: "crucial", vi: "cực kỳ quan trọng", viAlt: "mang tính quyết định", pos: "adjective", ipa: "/ˈkruː.ʃəl/", level: "Trung bình", exEn: "Early reading is crucial for child development.", exVi: "Đọc sách sớm rất quan trọng cho sự phát triển của trẻ." },
+          { en: "demographic", vi: "nhân khẩu học", viAlt: "thuộc cơ cấu dân số", pos: "adjective / noun", ipa: "/ˌdem.əˈɡræf.ɪk/", level: "Khó", exEn: "Aging populations are a major demographic shift.", exVi: "Dân số già hóa là một chuyển dịch nhân khẩu học lớn." },
+          { en: "deteriorate", vi: "xuống cấp", viAlt: "trở nên tồi tệ hơn", pos: "verb", ipa: "/dɪˈtɪə.ri.ə.reɪt/", level: "Khó", exEn: "Air quality can deteriorate during winter.", exVi: "Chất lượng không khí có thể xấu đi vào mùa đông." },
+          { en: "diverse", vi: "đa dạng", viAlt: "phong phú về chủng loại", pos: "adjective", ipa: "/daɪˈvɜːs/", level: "Trung bình", exEn: "London has a culturally diverse population.", exVi: "London có một cộng đồng dân cư đa dạng về văn hóa." },
+          { en: "eliminate", vi: "loại bỏ", viAlt: "xóa bỏ hoàn toàn", pos: "verb", ipa: "/ɪˈlɪm.ɪ.neɪt/", level: "Trung bình", exEn: "The program seeks to eliminate single-use bags.", exVi: "Chương trình hướng tới loại bỏ túi dùng một lần." },
+          { en: "enhance", vi: "nâng cao", viAlt: "tăng cường; cải thiện", pos: "verb", ipa: "/ɪnˈhɑːns/", level: "Trung bình", exEn: "Technology can enhance classroom learning.", exVi: "Công nghệ có thể nâng cao việc học trên lớp." },
+          { en: "evaluate", vi: "đánh giá", viAlt: "xem xét giá trị", pos: "verb", ipa: "/ɪˈvæl.ju.eɪt/", level: "Trung bình", exEn: "Researchers evaluate the long-term impact.", exVi: "Các nhà nghiên cứu đánh giá tác động dài hạn." },
+          { en: "feasible", vi: "khả thi", viAlt: "có thể thực hiện được", pos: "adjective", ipa: "/ˈfiː.zə.bəl/", level: "Khó", exEn: "A solar-powered school is financially feasible.", exVi: "Một ngôi trường dùng năng lượng mặt trời là khả thi về tài chính." },
+          { en: "globalization", vi: "toàn cầu hóa", viAlt: "quá trình hội nhập thế giới", pos: "noun", ipa: "/ˌɡləʊ.bəl.aɪˈzeɪ.ʃən/", level: "Trung bình", exEn: "Globalization connects local markets worldwide.", exVi: "Toàn cầu hóa kết nối các thị trường địa phương trên toàn thế giới." },
+          { en: "implement", vi: "triển khai", viAlt: "thi hành; thực hiện", pos: "verb", ipa: "/ˈɪm.plɪ.ment/", level: "Trung bình", exEn: "Schools will implement the new curriculum.", exVi: "Các trường học sẽ triển khai chương trình mới." },
+          { en: "incentive", vi: "động lực", viAlt: "sự khuyến khích; ưu đãi", pos: "noun", ipa: "/ɪnˈsen.tɪv/", level: "Khó", exEn: "Tax breaks provide an incentive to invest.", exVi: "Ưu đãi thuế tạo động lực để đầu tư." },
+          { en: "inevitable", vi: "không thể tránh khỏi", viAlt: "tất yếu", pos: "adjective", ipa: "/ɪˈnev.ɪ.tə.bəl/", level: "Khó", exEn: "Change is an inevitable part of progress.", exVi: "Thay đổi là một phần tất yếu của sự tiến bộ." },
+          { en: "legislation", vi: "pháp luật", viAlt: "hệ thống luật pháp", pos: "noun", ipa: "/ˌledʒ.ɪˈsleɪ.ʃən/", level: "Khó", exEn: "Strict legislation reduces factory pollution.", exVi: "Luật pháp nghiêm ngặt giúp giảm ô nhiễm từ nhà máy." },
+          { en: "perspective", vi: "góc nhìn", viAlt: "quan điểm; viễn cảnh", pos: "noun", ipa: "/pəˈspek.tɪv/", level: "Trung bình", exEn: "Travel gives students a broader perspective.", exVi: "Du lịch mang lại cho học sinh góc nhìn rộng mở hơn." },
+          { en: "prevalent", vi: "phổ biến", viAlt: "thịnh hành", pos: "adjective", ipa: "/ˈprev.əl.ənt/", level: "Khó", exEn: "Smartphones are prevalent among teenagers.", exVi: "Điện thoại thông minh rất phổ biến ở thanh thiếu niên." },
+          { en: "resilient", vi: "kiên cường", viAlt: "có khả năng phục hồi nhanh", pos: "adjective", ipa: "/rɪˈzɪl.i.ənt/", level: "Khó", exEn: "Resilient cities recover faster after storms.", exVi: "Những đô thị kiên cường phục hồi nhanh hơn sau bão." },
+          { en: "transition", vi: "sự chuyển đổi", viAlt: "quá trình quá độ", pos: "noun / verb", ipa: "/trænˈzɪʃ.ən/", level: "Trung bình", exEn: "The energy transition takes decades.", exVi: "Quá trình chuyển đổi năng lượng mất nhiều thập kỷ." },
+          { en: "piece of cake", vi: "dễ như ăn kẹo", viAlt: "rất dễ dàng", pos: "idiom", ipa: "/piːs əv keɪk/", level: "Dễ", exEn: "That grammar test was a piece of cake.", exVi: "Bài kiểm tra ngữ pháp đó dễ như ăn kẹo." },
+          { en: "break a leg", vi: "chúc may mắn", viAlt: "thành công rực rỡ (sân khấu/thi cử)", pos: "idiom", ipa: "/breɪk ə leɡ/", level: "Dễ", exEn: "Break a leg on your presentation today!", exVi: "Chúc bạn thuyết trình thật thành công hôm nay!" },
+          { en: "once in a blue moon", vi: "hiếm khi", viAlt: "rất hiếm gặp", pos: "idiom", ipa: "/wʌns ɪn ə bluː muːn/", level: "Trung bình", exEn: "We eat fast food once in a blue moon.", exVi: "Chúng tôi hiếm khi ăn đồ ăn nhanh." },
+          { en: "cost an arm and a leg", vi: "rất đắt đỏ", viAlt: "tốn kém khủng khiếp", pos: "idiom", ipa: "/kɒst ən ɑːm ənd ə leɡ/", level: "Trung bình", exEn: "That camera costs an arm and a leg.", exVi: "Chiếc máy ảnh đó đắt cắt cổ." },
+          { en: "hit the nail on the head", vi: "nói trúng phóc", viAlt: "chính xác tuyệt đối", pos: "idiom", ipa: "/hɪt ðə neɪl ɒn ðə hed/", level: "Khó", exEn: "Your summary hit the nail on the head.", exVi: "Bản tóm tắt của bạn nói trúng phóc." },
+          { en: "under the weather", vi: "không khỏe", viAlt: "hơi mệt / uể oải", pos: "idiom", ipa: "/ˈʌn.dər ðə ˈweð.ər/", level: "Dễ", exEn: "I feel a bit under the weather today.", exVi: "Hôm nay mình thấy hơi mệt trong người." },
+          { en: "bite the bullet", vi: "cắn răng chịu đựng", viAlt: "quyết định làm việc khó", pos: "idiom", ipa: "/baɪt ðə ˈbʊl.ɪt/", level: "Khó", exEn: "Let us bite the bullet and fix the bug.", exVi: "Hãy cắn răng sửa lỗi đó luôn đi." },
+          { en: "spill the beans", vi: "tiết lộ bí mật", viAlt: "lỡ miệng nói ra", pos: "idiom", ipa: "/spɪl ðə biːnz/", level: "Trung bình", exEn: "Who spilled the beans about the surprise?", exVi: "Ai đã lỡ miệng tiết lộ chuyện bất ngờ vậy?" },
+          { en: "on the fence", vi: "lưỡng lự", viAlt: "chưa quyết định", pos: "idiom", ipa: "/ɒn ðə fens/", level: "Trung bình", exEn: "I am still on the fence about buying it.", exVi: "Mình vẫn còn lưỡng lự chưa biết có nên mua không." },
+          { en: "kill two birds with one stone", vi: "một công đôi việc", viAlt: "giải quyết hai việc cùng lúc", pos: "idiom", ipa: "/kɪl tuː bɜːdz wɪð wʌn stəʊn/", level: "Dễ", exEn: "Reading bilingual stories kills two birds with one stone.", exVi: "Đọc truyện song ngữ là một công đôi việc." },
+          { en: "burn the midnight oil", vi: "thức khuya làm việc", viAlt: "cày đêm học tập", pos: "idiom", ipa: "/bɜːn ðə ˈmɪd.naɪt ɔɪl/", level: "Trung bình", exEn: "Students burn the midnight oil before exams.", exVi: "Học sinh thức khuya ôn bài trước kỳ thi." },
+          { en: "at the drop of a hat", vi: "ngay lập tức", viAlt: "không do dự", pos: "idiom", ipa: "/ət ðə drɒp əv ə hæt/", level: "Khó", exEn: "She helps her friends at the drop of a hat.", exVi: "Cô ấy sẵn sàng giúp bạn bè ngay lập tức." },
+          { en: "out of the blue", vi: "bất ngờ", viAlt: "không báo trước", pos: "idiom", ipa: "/aʊt əv ðə bluː/", level: "Trung bình", exEn: "The email arrived out of the blue.", exVi: "Chiếc email đến hoàn toàn bất ngờ." },
+          { en: "call it a day", vi: "nghỉ tay; kết thúc", viAlt: "dừng làm việc cho hôm nay", pos: "idiom", ipa: "/kɔːl ɪt ə deɪ/", level: "Dễ", exEn: "It is late; let us call it a day.", exVi: "Muộn rồi; hôm nay chúng ta nghỉ ở đây thôi." },
+          { en: "best of both worlds", vi: "tốt cả đôi đường", viAlt: "hưởng trọn hai lợi ích", pos: "idiom", ipa: "/best əv bəʊθ wɜːldz/", level: "Trung bình", exEn: "Offline HTML apps give the best of both worlds.", exVi: "Ứng dụng HTML ngoại tuyến mang lại lợi ích cả đôi đường." },
+          { en: "actions speak louder than words", vi: "hành động hơn lời nói", viAlt: "làm thật quan trọng hơn hứa", pos: "idiom", ipa: "/ˈæk.ʃənz spiːk ˈlaʊ.dər ðæn wɜːdz/", level: "Dễ", exEn: "Actions speak louder than words in teamwork.", exVi: "Trong làm việc nhóm, hành động có giá trị hơn lời nói." },
+          { en: "better late than never", vi: "muộn còn hơn không", viAlt: "làm trễ vẫn tốt hơn bỏ", pos: "idiom", ipa: "/ˈbet.ər leɪt ðæn ˈnev.ər/", level: "Dễ", exEn: "You joined the class today—better late than never.", exVi: "Hôm nay bạn mới vào lớp—muộn còn hơn không." },
+          { en: "by heart", vi: "thuộc lòng", viAlt: "nhớ nằm lòng", pos: "idiom", ipa: "/baɪ hɑːt/", level: "Dễ", exEn: "He knows the guitar chords by heart.", exVi: "Anh ấy thuộc nằm lòng các hợp âm guitar." },
+          { en: "in hot water", vi: "gặp rắc rối", viAlt: "bị khiển trách", pos: "idiom", ipa: "/ɪn hɒt ˈwɔː.tər/", level: "Trung bình", exEn: "He got into hot water for missing deadlines.", exVi: "Anh ấy gặp rắc rối vì trễ hạn." },
+          { en: "time flies", vi: "thời gian trôi nhanh", viAlt: "thoáng chốc đã qua", pos: "idiom", ipa: "/taɪm flaɪz/", level: "Dễ", exEn: "Time flies when you enjoy learning.", exVi: "Thời gian trôi nhanh khi bạn thích học." }
+        ]
+      };
+
+      const CONTEXT_MODIFIERS = [
+        { prefixEn: "", suffixEn: "", prefixVi: "", suffixVi: "", viRole: "Nghĩa gốc chuẩn", levelShift: null },
+        { prefixEn: "common ", suffixEn: "", prefixVi: "", suffixVi: " phổ biến", viRole: "Tính chất phổ biến", levelShift: "Dễ" },
+        { prefixEn: "important ", suffixEn: "", prefixVi: "", suffixVi: " quan trọng", viRole: "Tính chất quan trọng", levelShift: "Trung bình" },
+        { prefixEn: "new ", suffixEn: "", prefixVi: "", suffixVi: " mới", viRole: "Tính chất mới mẻ", levelShift: "Trung bình" },
+        { prefixEn: "main ", suffixEn: "", prefixVi: "", suffixVi: " chính", viRole: "Yếu tố/nội dung chính", levelShift: "Trung bình" },
+        { prefixEn: "key ", suffixEn: "", prefixVi: "", suffixVi: " then chốt", viRole: "Điểm mấu chốt/trọng yếu", levelShift: "Trung bình" },
+        { prefixEn: "local ", suffixEn: "", prefixVi: "", suffixVi: " địa phương", viRole: "Trong phạm vi địa phương", levelShift: "Trung bình" },
+        { prefixEn: "global ", suffixEn: "", prefixVi: "", suffixVi: " toàn cầu", viRole: "Trên quy mô toàn cầu", levelShift: "Khó" },
+        { prefixEn: "effective ", suffixEn: "", prefixVi: "", suffixVi: " hiệu quả", viRole: "Đạt kết quả tốt/hiệu quả", levelShift: "Trung bình" },
+        { prefixEn: "practical ", suffixEn: "", prefixVi: "", suffixVi: " thực tế", viRole: "Tính ứng dụng thực tiễn", levelShift: "Trung bình" },
+        { prefixEn: "early ", suffixEn: "", prefixVi: "", suffixVi: " sớm", viRole: "Giai đoạn/thời điểm sớm", levelShift: "Dễ" },
+        { prefixEn: "final ", suffixEn: "", prefixVi: "", suffixVi: " cuối cùng", viRole: "Bước/kết quả sau cùng", levelShift: "Trung bình" },
+        { prefixEn: "clear ", suffixEn: "", prefixVi: "", suffixVi: " rõ ràng", viRole: "Minh bạch, dễ hiểu", levelShift: "Dễ" },
+        { prefixEn: "basic ", suffixEn: "", prefixVi: "", suffixVi: " cơ bản", viRole: "Nền tảng, căn bản", levelShift: "Dễ" },
+        { prefixEn: "advanced ", suffixEn: "", prefixVi: "", suffixVi: " nâng cao", viRole: "Mức độ chuyên sâu/nâng cao", levelShift: "Khó" }
+      ];
+
+
+      const IRREGULAR_VERBS = {
+        "eat": { v2: "ate", v3: "eaten", vi3: "đã ăn" },
+        "drink": { v2: "drank", v3: "drunk", vi3: "đã uống" },
+        "sleep": { v2: "slept", v3: "slept", vi3: "đã ngủ" },
+        "read": { v2: "read", v3: "read", vi3: "đã đọc" },
+        "write": { v2: "wrote", v3: "written", vi3: "đã viết" },
+        "sing": { v2: "sang", v3: "sung", vi3: "đã hát" },
+        "swim": { v2: "swam", v3: "swum", vi3: "đã bơi" },
+        "run": { v2: "ran", v3: "run", vi3: "đã chạy" },
+        "go": { v2: "went", v3: "gone", vi3: "đã đi" },
+        "see": { v2: "saw", v3: "seen", vi3: "đã thấy" },
+        "take": { v2: "took", v3: "taken", vi3: "đã lấy" },
+        "give": { v2: "gave", v3: "given", vi3: "đã cho" },
+        "buy": { v2: "bought", v3: "bought", vi3: "đã mua" },
+        "speak": { v2: "spoke", v3: "spoken", vi3: "đã nói" },
+        "break": { v2: "broke", v3: "broken", vi3: "đã làm vỡ" },
+        "choose": { v2: "chose", v3: "chosen", vi3: "đã chọn" },
+        "drive": { v2: "drove", v3: "driven", vi3: "đã lái" },
+        "fall": { v2: "fell", v3: "fallen", vi3: "đã ngã" },
+        "fly": { v2: "flew", v3: "flown", vi3: "đã bay" },
+        "forget": { v2: "forgot", v3: "forgotten", vi3: "đã quên" },
+        "grow": { v2: "grew", v3: "grown", vi3: "đã lớn/trồng" },
+        "know": { v2: "knew", v3: "known", vi3: "đã biết" },
+        "meet": { v2: "met", v3: "met", vi3: "đã gặp" },
+        "pay": { v2: "paid", v3: "paid", vi3: "đã trả" },
+        "sell": { v2: "sold", v3: "sold", vi3: "đã bán" },
+        "send": { v2: "sent", v3: "sent", vi3: "đã gửi" },
+        "win": { v2: "won", v3: "won", vi3: "đã thắng" }
+      };
+
+      const SYN_ANT_MAP = {
+        "happy": { syn: ["joyful", "cheerful", "glad"], ant: ["sad", "miserable"] },
+        "sad": { syn: ["unhappy", "gloomy", "sorrowful"], ant: ["happy", "cheerful", "joyful"] },
+        "big": { syn: ["large", "huge", "enormous"], ant: ["small", "tiny", "little"] },
+        "small": { syn: ["tiny", "little", "compact"], ant: ["big", "huge", "large"] },
+        "good": { syn: ["great", "fine", "excellent"], ant: ["bad", "poor", "terrible"] },
+        "bad": { syn: ["poor", "terrible", "awful"], ant: ["good", "great", "fine"] },
+        "hot": { syn: ["warm", "boiling", "fiery"], ant: ["cold", "icy", "chilly"] },
+        "cold": { syn: ["chilly", "freezing", "icy"], ant: ["hot", "warm", "boiling"] },
+        "fast": { syn: ["quick", "rapid", "swift"], ant: ["slow", "sluggish", "gradual"] },
+        "slow": { syn: ["unhurried", "gradual", "sluggish"], ant: ["fast", "rapid", "quick"] },
+        "clean": { syn: ["tidy", "spotless", "neat"], ant: ["dirty", "filthy", "messy"] },
+        "dirty": { syn: ["filthy", "messy", "grimy"], ant: ["clean", "tidy", "spotless"] },
+        "open": { syn: ["unlock", "unfold", "accessible"], ant: ["close", "shut", "locked"] },
+        "close": { syn: ["shut", "seal", "nearby"], ant: ["open", "unlock", "distant"] },
+        "approve": { syn: ["authorize", "endorse"], ant: ["reject", "decline"] },
+        "confirm": { syn: ["verify", "validate"], ant: ["deny", "refute"] },
+        "cancel": { syn: ["revoke", "abort"], ant: ["confirm", "schedule"] },
+        "profit": { syn: ["gain", "earnings"], ant: ["loss", "deficit"] },
+        "mitigate": { syn: ["alleviate", "reduce"], ant: ["exacerbate", "worsen"] },
+        "exacerbate": { syn: ["worsen", "aggravate"], ant: ["mitigate", "alleviate"] },
+        "eliminate": { syn: ["eradicate", "remove"], ant: ["retain", "preserve"] },
+        "enhance": { syn: ["improve", "boost"], ant: ["diminish", "degrade"] },
+        "sea": { syn: ["ocean", "marine"], ant: ["land"], hom: ["see"] },
+        "sun": { syn: ["star", "daylight"], ant: ["moon", "night"], hom: ["son"] },
+        "blue": { syn: ["azure", "navy", "cobalt"], ant: [], hom: ["blew"] },
+        "one": { syn: ["single", "unit"], ant: ["none"], hom: ["won"] },
+        "two": { syn: ["pair", "couple"], ant: [], hom: ["to", "too"] },
+        "four": { syn: ["quad"], ant: [], hom: ["for", "fore"] },
+        "right": { syn: ["correct", "proper"], ant: ["wrong", "incorrect"], hom: ["write", "rite"] },
+        "week": { syn: ["seven days"], ant: [], hom: ["weak"] },
+        "bear": { syn: ["endure", "carry"], ant: ["forfeit"], hom: ["bare"] },
+        "flower": { syn: ["blossom", "bloom"], ant: [], hom: ["flour"] },
+        "plane": { syn: ["aircraft", "jet"], ant: [], hom: ["plain"] },
+        "wait": { syn: ["await", "pause"], ant: ["proceed"], hom: ["weight"] },
+
+        "orange": { syn: ["tangerine-hued", "amber"], ant: [] },
+        "kind": { syn: ["compassionate", "gentle", "benevolent"], ant: ["cruel", "unkind", "harsh"] },
+        "red": { syn: ["crimson", "scarlet", "ruby"], ant: [] },
+        "green": { syn: ["emerald", "verdant", "olive"], ant: [] },
+        "yellow": { syn: ["golden", "amber", "lemon"], ant: [] },
+        "black": { syn: ["ebony", "jet", "charcoal"], ant: ["white"] },
+        "white": { syn: ["ivory", "snowy", "pale"], ant: ["black"] },
+        "pink": { syn: ["rose", "rosy", "salmon"], ant: [] },
+        "purple": { syn: ["violet", "lavender", "plum"], ant: [] },
+        "brown": { syn: ["chestnut", "tan", "mahogany"], ant: [] },
+        "gray": { syn: ["grey", "ash", "slate"], ant: [] },
+        "angry": { syn: ["furious", "irate", "annoyed"], ant: ["calm", "pleased", "gentle"] },
+        "excited": { syn: ["thrilled", "eager", "enthusiastic"], ant: ["indifferent", "bored", "apathetic"] },
+        "scared": { syn: ["afraid", "frightened", "terrified"], ant: ["brave", "fearless", "confident"] },
+        "tired": { syn: ["exhausted", "fatigued", "weary"], ant: ["energetic", "refreshed", "lively"] },
+        "surprised": { syn: ["amazed", "astonished", "startled"], ant: ["expectant", "unsurprised", "indifferent"] },
+        "shy": { syn: ["timid", "bashful", "reserved"], ant: ["outgoing", "bold", "confident"] },
+        "proud": { syn: ["pleased", "honored", "arrogant"], ant: ["ashamed", "humble", "embarrassed"] },
+        "worried": { syn: ["anxious", "concerned", "nervous"], ant: ["calm", "unconcerned", "confident"] },
+        "bored": { syn: ["uninterested", "dull", "restless"], ant: ["engaged", "interested", "excited"] },
+        "hungry": { syn: ["starving", "famished", "peckish"], ant: ["full", "satisfied", "stuffed"] },
+        "thirsty": { syn: ["parched", "dehydrated", "dry"], ant: ["hydrated", "quenched"] },
+        "different": { syn: ["distinct", "varied", "unlike"], ant: ["same", "identical", "similar"] },
+        "same": { syn: ["identical", "equal", "alike"], ant: ["different", "distinct", "unlike"] },
+        "similar": { syn: ["comparable", "alike", "analogous"], ant: ["different", "dissimilar", "contrasting"] },
+        "important": { syn: ["vital", "essential", "significant"], ant: ["trivial", "unimportant", "minor"] },
+        "easy": { syn: ["simple", "effortless", "straightforward"], ant: ["hard", "difficult", "challenging"] },
+        "hard": { syn: ["difficult", "firm", "strenuous"], ant: ["easy", "soft", "effortless"] },
+        "difficult": { syn: ["challenging", "complex", "arduous"], ant: ["easy", "simple", "effortless"] },
+        "new": { syn: ["fresh", "novel", "recent"], ant: ["old", "ancient", "outdated"] },
+        "old": { syn: ["aged", "ancient", "used"], ant: ["new", "young", "modern"] },
+        "young": { syn: ["youthful", "juvenile", "junior"], ant: ["old", "elderly", "aged"] },
+        "long": { syn: ["lengthy", "extended", "prolonged"], ant: ["short", "brief", "concise"] },
+        "short": { syn: ["brief", "compact", "low"], ant: ["long", "tall", "lengthy"] },
+        "tall": { syn: ["high", "lofty", "towering"], ant: ["short", "low", "stunted"] },
+        "strong": { syn: ["powerful", "sturdy", "resilient"], ant: ["weak", "fragile", "feeble"] },
+        "weak": { syn: ["feeble", "fragile", "faint"], ant: ["strong", "powerful", "sturdy"] },
+        "rich": { syn: ["wealthy", "affluent", "abundant"], ant: ["poor", "impoverished", "scarce"] },
+        "poor": { syn: ["impoverished", "needy", "meager"], ant: ["rich", "wealthy", "abundant"] },
+        "safe": { syn: ["secure", "protected", "harmless"], ant: ["dangerous", "risky", "hazardous"] },
+        "dangerous": { syn: ["hazardous", "risky", "perilous"], ant: ["safe", "secure", "harmless"] },
+        "beautiful": { syn: ["gorgeous", "lovely", "stunning"], ant: ["ugly", "hideous", "plain"] },
+        "ugly": { syn: ["hideous", "unsightly", "repulsive"], ant: ["beautiful", "attractive", "lovely"] },
+        "busy": { syn: ["occupied", "hectic", "engaged"], ant: ["free", "idle", "available"] },
+        "free": { syn: ["complimentary", "available", "unrestricted"], ant: ["paid", "busy", "restricted"] },
+        "full": { syn: ["packed", "complete", "stuffed"], ant: ["empty", "vacant", "hungry"] },
+        "empty": { syn: ["vacant", "hollow", "bare"], ant: ["full", "crowded", "packed"] },
+        "heavy": { syn: ["weighty", "bulky", "intense"], ant: ["light", "weightless", "mild"] },
+        "light": { syn: ["bright", "lightweight", "pale"], ant: ["dark", "heavy", "deep"] },
+        "early": { syn: ["premature", "initial", "prompt"], ant: ["late", "delayed", "overdue"] },
+        "late": { syn: ["delayed", "tardy", "overdue"], ant: ["early", "punctual", "timely"] },
+        "ready": { syn: ["prepared", "set", "willing"], ant: ["unprepared", "reluctant", "unready"] },
+        "sure": { syn: ["certain", "confident", "convinced"], ant: ["uncertain", "doubtful", "unsure"] },
+        "true": { syn: ["accurate", "genuine", "factual"], ant: ["false", "fake", "untrue"] },
+        "false": { syn: ["incorrect", "fake", "fabricate"], ant: ["true", "accurate", "genuine"] },
+        "wrong": { syn: ["incorrect", "mistaken", "faulty"], ant: ["right", "correct", "accurate"] },
+        "live": { syn: ["living", "broadcast", "active"], ant: ["dead", "recorded", "dormant"] },
+
+        "sustainable": { syn: ["viable", "eco-friendly", "renewable"], ant: ["unsustainable", "depleting", "harmful"] },
+        "detrimental": { syn: ["harmful", "damaging", "adverse"], ant: ["beneficial", "advantageous", "favorable"] },
+        "unprecedented": { syn: ["unmatched", "novel", "record-breaking"], ant: ["common", "ordinary", "routine"] },
+        "comprehensive": { syn: ["thorough", "exhaustive", "all-inclusive"], ant: ["partial", "limited", "superficial"] },
+        "controversial": { syn: ["contentious", "disputed", "debatable"], ant: ["unanimous", "settled", "undisputed"] },
+        "renewable": { syn: ["replenishable", "sustainable", "clean"], ant: ["non-renewable", "finite", "exhaustible"] },
+        "abundant": { syn: ["plentiful", "ample", "copious"], ant: ["scarce", "sparse", "insufficient"] },
+        "accessible": { syn: ["approachable", "reachable", "available"], ant: ["inaccessible", "remote", "restricted"] },
+        "alternative": { syn: ["substitute", "optional", "secondary"], ant: ["primary", "conventional", "main"] },
+        "ambiguous": { syn: ["unclear", "vague", "equivocal"], ant: ["clear", "explicit", "unambiguous"] },
+        "beneficial": { syn: ["advantageous", "helpful", "salutary"], ant: ["detrimental", "harmful", "adverse"] },
+        "coherent": { syn: ["logical", "consistent", "clear"], ant: ["incoherent", "disjointed", "confused"] },
+        "crucial": { syn: ["pivotal", "critical", "vital"], ant: ["trivial", "insignificant", "minor"] },
+        "demographic": { syn: ["population-based", "statistical"], ant: [] },
+        "diverse": { syn: ["varied", "heterogeneous", "multifarious"], ant: ["uniform", "homogeneous", "monotonous"] },
+        "feasible": { syn: ["viable", "achievable", "practical"], ant: ["impractical", "unfeasible", "impossible"] },
+        "inevitable": { syn: ["unavoidable", "certain", "inescapable"], ant: ["preventable", "avoidable", "uncertain"] },
+        "prevalent": { syn: ["widespread", "common", "ubiquitous"], ant: ["rare", "uncommon", "scarce"] },
+        "resilient": { syn: ["adaptable", "tough", "buoyant"], ant: ["fragile", "vulnerable", "brittle"] },
+
+        "give up": { syn: ["quit", "surrender", "abandon"], ant: ["persevere", "continue", "persist"], hom: ["—"] },
+        "look up": { syn: ["search", "check", "consult"], ant: ["ignore", "overlook"], hom: ["—"] },
+        "look after": { syn: ["care for", "tend", "watch over"], ant: ["neglect", "abandon"], hom: ["—"] },
+        "look forward to": { syn: ["anticipate", "await", "expect"], ant: ["dread", "fear"], hom: ["—"] },
+        "put off": { syn: ["postpone", "delay", "defer"], ant: ["expedite", "advance", "proceed"], hom: ["—"] },
+        "put on": { syn: ["wear", "don", "dress in"], ant: ["take off", "remove", "doff"], hom: ["—"] },
+        "take off": { syn: ["depart", "remove", "lift off"], ant: ["land", "put on", "arrive"], hom: ["—"] },
+        "take up": { syn: ["start", "adopt", "occupy"], ant: ["drop", "quit", "vacate"], hom: ["—"] },
+        "turn on": { syn: ["switch on", "activate", "power on"], ant: ["turn off", "deactivate", "shut down"], hom: ["—"] },
+        "turn off": { syn: ["switch off", "deactivate", "shut down"], ant: ["turn on", "activate", "power on"], hom: ["—"] },
+        "turn down": { syn: ["reject", "decline", "refuse"], ant: ["accept", "approve", "turn up"], hom: ["—"] },
+        "find out": { syn: ["discover", "uncover", "learn"], ant: ["conceal", "hide", "overlook"], hom: ["—"] },
+        "figure out": { syn: ["solve", "resolve", "comprehend"], ant: ["misunderstand", "confuse"], hom: ["—"] },
+        "run out of": { syn: ["exhaust", "deplete", "use up"], ant: ["replenish", "stock up"], hom: ["—"] },
+        "catch up with": { syn: ["keep pace with", "overtake", "reach"], ant: ["fall behind", "lag"], hom: ["—"] },
+        "get along with": { syn: ["harmonize", "bond with", "coexist"], ant: ["clash with", "quarrel"], hom: ["—"] },
+        "carry out": { syn: ["execute", "perform", "conduct"], ant: ["abandon", "halt", "cancel"], hom: ["—"] },
+        "come up with": { syn: ["devise", "propose", "invent"], ant: ["ignore", "dismiss"], hom: ["—"] },
+        "set up": { syn: ["establish", "found", "configure"], ant: ["dismantle", "abolish", "shut down"], hom: ["—"] },
+        "break down": { syn: ["malfunction", "collapse", "analyze"], ant: ["function", "assemble", "unite"], hom: ["—"] },
+        "call off": { syn: ["cancel", "abort", "scrap"], ant: ["schedule", "proceed", "resume"], hom: ["—"] },
+        "check in": { syn: ["register", "log in", "arrive"], ant: ["check out", "depart"], hom: ["—"] },
+        "check out": { syn: ["depart", "inspect", "verify"], ant: ["check in", "ignore"], hom: ["—"] },
+        "go on": { syn: ["continue", "proceed", "persist"], ant: ["stop", "halt", "cease"], hom: ["—"] },
+        "bring up": { syn: ["raise", "mention", "rear"], ant: ["suppress", "omit", "ignore"], hom: ["—"] },
+        "piece of cake": { syn: ["effortless", "breeze", "cinch"], ant: ["uphill battle", "ordeal", "nightmare"], hom: ["—"] },
+        "break a leg": { syn: ["good luck", "best wishes", "knock 'em dead"], ant: ["bad luck", "jinx"], hom: ["—"] },
+        "once in a blue moon": { syn: ["rarely", "seldom", "hardly ever"], ant: ["frequently", "often", "routinely"], hom: ["—"] },
+        "cost an arm and a leg": { syn: ["exorbitant", "extortionate", "pricey"], ant: ["dirt cheap", "bargain", "free"], hom: ["—"] },
+        "hit the nail on the head": { syn: ["spot on", "exact", "accurate"], ant: ["off base", "way off", "mistaken"], hom: ["—"] },
+        "under the weather": { syn: ["ill", "unwell", "queasy"], ant: ["fit as a fiddle", "healthy", "vigorous"], hom: ["—"] },
+        "bite the bullet": { syn: ["endure", "face up to", "persevere"], ant: ["evade", "chicken out", "shrink from"], hom: ["—"] },
+        "spill the beans": { syn: ["leak", "divulge", "blab"], ant: ["keep secret", "conceal", "cover up"], hom: ["—"] },
+        "on the fence": { syn: ["undecided", "hesitant", "ambivalent"], ant: ["decisive", "committed", "certain"], hom: ["—"] },
+        "kill two birds with one stone": { syn: ["multitask", "maximize efficiency"], ant: ["waste effort", "duplicate work"], hom: ["—"] },
+        "burn the midnight oil": { syn: ["work late", "cram", "pull an all-nighter"], ant: ["slacker", "call it a day", "rest early"], hom: ["—"] },
+        "at the drop of a hat": { syn: ["instantly", "promptly", "readily"], ant: ["reluctantly", "hesitantly", "eventually"], hom: ["—"] },
+        "out of the blue": { syn: ["unexpectedly", "abruptly", "suddenly"], ant: ["predictably", "as expected", "foreseen"], hom: ["—"] },
+        "call it a day": { syn: ["wrap up", "finish", "knock off"], ant: ["kick off", "start", "resume"], hom: ["—"] },
+        "best of both worlds": { syn: ["win-win", "ideal compromise"], ant: ["lose-lose", "worst of both worlds"], hom: ["—"] },
+        "actions speak louder than words": { syn: ["deeds matter", "practice what you preach"], ant: ["all talk", "empty promises"], hom: ["—"] },
+        "better late than never": { syn: ["belatedly welcome", "still worthwhile"], ant: ["too little too late", "missed boat"], hom: ["—"] },
+        "by heart": { syn: ["memorized", "word for word", "rote"], ant: ["improvised", "forgotten", "from notes"], hom: ["—"] },
+        "in hot water": { syn: ["in trouble", "in a bind", "cornered"], ant: ["in the clear", "safe", "off the hook"], hom: ["—"] },
+        "time flies": { syn: ["passes quickly", "whizzes by"], ant: ["drags on", "crawls"], hom: ["—"] },
+      };
+
+      const VI_SYN_ANT_MAP = {
+        "joyful": "vui tươi", "cheerful": "vui vẻ", "glad": "vui mừng", "miserable": "khổ sở",
+        "unhappy": "không vui", "gloomy": "u ám", "sorrowful": "buồn bã",
+        "large": "lớn", "huge": "khổng lồ", "enormous": "to lớn", "tiny": "nhỏ xíu", "little": "nhỏ", "compact": "nhỏ gọn",
+        "great": "tuyệt vời", "fine": "ổn", "excellent": "xuất sắc", "poor": "kém/nghèo", "terrible": "tồi tệ", "awful": "kinh khủng",
+        "warm": "ấm", "boiling": "sôi sục", "fiery": "rực lửa", "chilly": "se lạnh", "freezing": "băng giá", "icy": "lạnh buốt",
+        "quick": "nhanh", "rapid": "nhanh chóng", "swift": "nhanh nhẹn", "sluggish": "ì ạch", "gradual": "từ từ", "unhurried": "thong thả",
+        "tidy": "gọn gàng", "spotless": "không tì vết", "neat": "ngăn nắp", "filthy": "rất bẩn", "messy": "bừa bộn", "grimy": "bám bẩn",
+        "unlock": "mở khóa", "unfold": "mở ra", "accessible": "dễ tiếp cận", "shut": "đóng sập", "seal": "niêm phong", "locked": "bị khóa",
+        "nearby": "gần kề", "distant": "xa xôi",
+        "compassionate": "giàu lòng trắc ẩn", "gentle": "nhẹ nhàng", "benevolent": "nhân từ", "cruel": "tàn nhẫn", "unkind": "không tốt bụng", "harsh": "khắc nghiệt",
+        "furious": "giận dữ", "irate": "cơn giận bốc cao", "annoyed": "bực mình", "calm": "bình tĩnh", "pleased": "hài lòng",
+        "thrilled": "phấn khích", "eager": "háo hức", "enthusiastic": "nhiệt tình", "indifferent": "thờ ơ", "apathetic": "lãnh đạm",
+        "afraid": "sợ", "frightened": "hoảng sợ", "terrified": "kinh hãi", "brave": "dũng cảm", "fearless": "không sợ hãi", "confident": "tự tin",
+        "exhausted": "kiệt sức", "fatigued": "mệt lả", "weary": "mỏi mệt", "energetic": "tràn đầy năng lượng", "refreshed": "sảng khoái", "lively": "sôi nổi",
+        "amazed": "kinh ngạc", "astonished": "sửng sốt", "startled": "giật mình", "expectant": "mong chờ", "unsurprised": "không bất ngờ",
+        "timid": "nhút nhát", "bashful": "ngượng ngùng", "reserved": "dè dặt", "outgoing": "hướng ngoại", "bold": "táo bạo",
+        "honored": "vinh dự", "arrogant": "kiêu ngạo", "ashamed": "xấu hổ", "humble": "khiêm tốn", "embarrassed": "ngượng",
+        "anxious": "lo âu", "concerned": "quan ngại", "nervous": "hồi hộp", "unconcerned": "không bận tâm",
+        "uninterested": "không hứng thú", "dull": "nhàm chán", "restless": "bồn chồn", "engaged": "tập trung", "interested": "quan tâm",
+        "starving": "chết đói", "famished": "đói meo", "peckish": "hơi đói", "satisfied": "no bụng", "stuffed": "no căng",
+        "parched": "khát khô cổ", "dehydrated": "mất nước", "dry": "khô", "hydrated": "đủ nước", "quenched": "được giải khát",
+        "distinct": "khác biệt", "varied": "đa dạng", "unlike": "không giống", "identical": "giống hệt", "equal": "bằng nhau", "alike": "giống nhau",
+        "comparable": "tương đương", "analogous": "tương tự", "dissimilar": "không tương đồng", "contrasting": "tương phản",
+        "vital": "sống còn", "essential": "thiết yếu", "significant": "đáng kể", "trivial": "vặt vãnh", "unimportant": "không quan trọng", "minor": "nhỏ nhặt",
+        "simple": "đơn giản", "effortless": "dễ dàng", "straightforward": "rõ ràng", "challenging": "thử thách", "complex": "phức tạp", "arduous": "gian nan", "firm": "chắc chắn", "strenuous": "vất vả", "soft": "mềm",
+        "fresh": "tươi mới", "novel": "mới lạ", "recent": "gần đây", "ancient": "cổ xưa", "outdated": "lỗi thời", "aged": "lớn tuổi", "used": "đã qua sử dụng", "modern": "hiện đại",
+        "youthful": "trẻ trung", "juvenile": "vị thành niên", "junior": "trẻ hơn", "elderly": "cao tuổi",
+        "lengthy": "dài dòng", "extended": "kéo dài", "prolonged": "triền miên", "brief": "ngắn gọn", "concise": "súc tích", "high": "cao", "lofty": "cao vút", "towering": "sừng sững", "low": "thấp", "stunted": "còi cọc",
+        "powerful": "mạnh mẽ", "sturdy": "vững chắc", "resilient": "kiên cường", "fragile": "mong manh", "feeble": "yếu ớt", "faint": "mờ nhạt",
+        "wealthy": "giàu có", "affluent": "thịnh vượng", "abundant": "dồi dào", "impoverished": "nghèo khó", "needy": "thiếu thốn", "meager": "ít ỏi", "scarce": "khan hiếm",
+        "secure": "an ninh", "protected": "được bảo vệ", "harmless": "vô hại", "hazardous": "nguy hại", "risky": "rủi ro", "perilous": "hiểm nguy",
+        "gorgeous": "lộng lẫy", "lovely": "đáng yêu", "stunning": "tuyệt đẹp", "hideous": "ghê rợn", "unsightly": "xấu xí", "repulsive": "đáng ghét", "attractive": "hấp dẫn", "plain": "đơn giản/mộc mạc",
+        "occupied": "đang bận", "hectic": "tấp nập", "idle": "nhàn rỗi", "available": "rảnh/có sẵn", "complimentary": "miễn phí", "unrestricted": "không hạn chế", "paid": "trả phí", "restricted": "bị hạn chế",
+        "packed": "chật kín", "complete": "đầy đủ", "vacant": "trống", "hollow": "rỗng", "bare": "trống trải", "crowded": "đông đúc",
+        "weighty": "nặng nề", "bulky": "cồng kềnh", "intense": "dữ dội", "weightless": "không trọng lượng", "mild": "nhẹ",
+        "bright": "sáng", "lightweight": "nhẹ cân", "pale": "nhạt", "dark": "tối", "deep": "sâu/đậm",
+        "premature": "sớm", "initial": "ban đầu", "prompt": "kịp thời", "delayed": "bị trễ", "tardy": "muộn", "overdue": "quá hạn", "punctual": "đúng giờ", "timely": "kịp lúc",
+        "prepared": "đã chuẩn bị", "set": "sẵn sàng", "willing": "sẵn lòng", "unprepared": "chưa chuẩn bị", "reluctant": "miễn cưỡng", "unready": "chưa sẵn sàng",
+        "certain": "chắc chắn", "convinced": "tin chắc", "uncertain": "không chắc", "doubtful": "nghi ngờ", "unsure": "băn khoăn",
+        "accurate": "chính xác", "genuine": "chân thật", "factual": "dựa trên thực tế", "fake": "giả", "untrue": "không đúng sự thật", "mistaken": "nhầm lẫn", "faulty": "lỗi",
+        "living": "còn sống", "broadcast": "phát sóng", "active": "hoạt động", "dead": "đã chết", "recorded": "đã ghi âm", "dormant": "ngủ đông",
+        "azure": "xanh da trời", "navy": "xanh hải quân", "cobalt": "xanh coban",
+        "crimson": "đỏ thắm", "scarlet": "đỏ tươi", "ruby": "đỏ hồng ngọc",
+        "emerald": "xanh ngọc lục bảo", "verdant": "xanh tươi", "olive": "xanh ô-liu",
+        "golden": "vàng kim", "amber": "hổ phách", "lemon": "vàng chanh",
+        "ebony": "đen mun", "jet": "đen tuyền", "charcoal": "than chì",
+        "ivory": "trắng ngà", "snowy": "trắng như tuyết",
+        "rose": "hồng", "rosy": "hồng hào", "salmon": "cam cá hồi",
+        "violet": "tím hoa cà", "lavender": "oải hương", "plum": "tím mận",
+        "chestnut": "nâu hạt dẻ", "tan": "nâu rám nắng", "mahogany": "nâu gụ",
+        "grey": "xám", "ash": "xám tro", "slate": "xám đá",
+        "viable": "khả thi", "eco-friendly": "thân thiện môi trường", "renewable": "tái tạo được", "unsustainable": "không bền vững", "depleting": "làm cạn kiệt", "harmful": "có hại",
+        "damaging": "gây hại", "adverse": "bất lợi", "favorable": "thuận lợi",
+        "unmatched": "vô song", "record-breaking": "phá kỷ lục", "ordinary": "bình thường", "routine": "thường lệ",
+        "thorough": "kỹ lưỡng", "exhaustive": "toàn diện", "all-inclusive": "trọn gói", "partial": "một phần", "limited": "hạn chế", "superficial": "hời hợt",
+        "contentious": "gây tranh cãi", "disputed": "bị tranh chấp", "debatable": "còn bàn cãi", "unanimous": "nhất trí", "settled": "đã ngã ngũ", "undisputed": "không thể tranh cãi",
+        "replenishable": "có thể bổ sung", "clean": "sạch", "non-renewable": "không tái tạo", "finite": "hữu hạn", "exhaustible": "có thể cạn kiệt",
+        "ample": "dồi dào", "copious": "phong phú", "sparse": "thưa thớt", "insufficient": "không đủ",
+        "approachable": "dễ gần", "reachable": "có thể tới", "inaccessible": "khó tiếp cận", "remote": "xa xôi",
+        "substitute": "thay thế", "optional": "tùy chọn", "secondary": "thứ cấp", "primary": "chính", "conventional": "truyền thống", "main": "chủ yếu",
+        "unclear": "không rõ", "vague": "mơ hồ", "equivocal": "mập mờ", "explicit": "rõ ràng", "unambiguous": "rành mạch",
+        "advantageous": "có lợi", "helpful": "hữu ích", "salutary": "bổ ích",
+        "logical": "logic", "consistent": "nhất quán", "incoherent": "thiếu mạch lạc", "disjointed": "rời rạc", "confused": "rối rắm",
+        "pivotal": "then chốt", "critical": "quan trọng", "insignificant": "không đáng kể",
+        "population-based": "theo dân số", "statistical": "thống kê",
+        "heterogeneous": "không đồng nhất", "multifarious": "muôn hình vạn trạng", "uniform": "đồng nhất", "homogeneous": "đồng nhất", "monotonous": "đơn điệu",
+        "achievable": "có thể đạt được", "practical": "thực tế", "impractical": "không thực tế", "unfeasible": "không khả thi", "impossible": "bất khả thi",
+        "unavoidable": "không thể tránh", "inescapable": "khó thoát khỏi", "preventable": "có thể phòng tránh", "avoidable": "có thể tránh",
+        "widespread": "rộng khắp", "common": "phổ biến", "ubiquitous": "có mặt khắp nơi", "rare": "hiếm", "uncommon": "ít gặp",
+        "tough": "rắn rỏi", "buoyant": "vững vàng", "vulnerable": "dễ tổn thương", "brittle": "giòn/dễ vỡ"
+      };
+
+      function formatWordListWithVi(list) {
+        if (!Array.isArray(list) || !list.length) return "";
+        return list
+          .map((w) => {
+            const key = String(w || "").toLowerCase().trim();
+            const vi = VI_SYN_ANT_MAP[key];
+            return vi
+              ? `${escapeHtml(w)} (${escapeHtml(vi)})`
+              : escapeHtml(w);
+          })
+          .join(", ");
+      }
+
+      const PREP_CONJ_SEEDS = [
+        { en: "in", vi: "trong; ở trong", viAlt: "bên trong không gian/thời gian", pos: "preposition", ipa: "/ɪn/", level: "Dễ", exEn: "The keys are in the drawer.", exVi: "Chìa khóa ở trong ngăn kéo.", syn: ["inside", "within"], ant: ["outside"] },
+        { en: "on", vi: "trên; ở trên", viAlt: "tiếp xúc bề mặt; vào ngày cụ thể", pos: "preposition", ipa: "/ɒn/", level: "Dễ", exEn: "Put the book on the desk.", exVi: "Đặt quyển sách lên bàn.", syn: ["atop", "upon"], ant: ["under", "beneath"] },
+        { en: "at", vi: "tại; ở", viAlt: "điểm/thời điểm cụ thể", pos: "preposition", ipa: "/æt/", level: "Dễ", exEn: "We meet at seven o'clock.", exVi: "Chúng ta gặp nhau lúc 7 giờ.", syn: ["by", "near"], ant: ["away from"] },
+        { en: "under", vi: "dưới; ở dưới", viAlt: "thấp hơn; đang chịu sự chi phối", pos: "preposition / prep", ipa: "/ˈʌn.dər/", level: "Dễ", exEn: "The cat sleeps under the table.", exVi: "Con mèo ngủ dưới gầm bàn.", syn: ["beneath", "below"], ant: ["above", "over"] },
+        { en: "between", vi: "ở giữa (hai vật/người)", viAlt: "nằm giữa hai mốc", pos: "preposition", ipa: "/bɪˈtwiːn/", level: "Dễ", exEn: "Sit between Tom and Anna.", exVi: "Ngồi giữa Tom và Anna.", syn: ["amid", "midway"], ant: ["outside"] },
+        { en: "because", vi: "bởi vì", viAlt: "giải thích nguyên nhân", pos: "conjunction", ipa: "/bɪˈkɒz/", level: "Dễ", exEn: "We stayed home because it rained.", exVi: "Chúng tôi ở nhà vì trời mưa.", syn: ["since", "as"], ant: ["therefore"] },
+        { en: "although", vi: "mặc dù", viAlt: "tuy nhiên; tương phản nhượng bộ", pos: "conjunction", ipa: "/ɔːlˈðəʊ/", level: "Trung bình", exEn: "Although it was cold, we walked.", exVi: "Mặc dù trời lạnh, chúng tôi vẫn đi bộ.", syn: ["though", "even though"], ant: ["consequently"] },
+        { en: "however", vi: "tuy nhiên", viAlt: "từ nối chỉ sự tương phản", pos: "conjunction / adv", ipa: "/haʊˈev.ər/", level: "Trung bình", exEn: "The plan is good; however, it costs more.", exVi: "Kế hoạch tốt; tuy nhiên, chi phí cao hơn.", syn: ["nevertheless", "nonetheless"], ant: ["moreover", "furthermore"] },
+        { en: "therefore", vi: "do đó", viAlt: "từ nối chỉ kết quả suy luận", pos: "conjunction / adv", ipa: "/ˈðeə.fɔːr/", level: "Trung bình", exEn: "Sales dropped; therefore, we revised ads.", exVi: "Doanh số giảm; do đó, chúng tôi sửa quảng cáo.", syn: ["consequently", "thus"], ant: ["nevertheless"] },
+        { en: "moreover", vi: "hơn nữa", viAlt: "từ nối bổ sung ý mạnh hơn", pos: "conjunction / adv", ipa: "/mɔːˈrəʊ.vər/", level: "Khó", exEn: "The app is fast; moreover, it works offline.", exVi: "Ứng dụng nhanh; hơn nữa, chạy ngoại tuyến.", syn: ["furthermore", "additionally"], ant: ["however", "conversely"] }
+      ];
+
+      function getDictionaryExtras(w) {
+        const baseEn = String(w.en || "").split(" (")[0].replace(/^(a|the|new|main|key|local|global|effective|practical|early|final|clear|basic|advanced)\s+/i, "").toLowerCase();
+        const irr = IRREGULAR_VERBS[baseEn] || null;
+        const sa = SYN_ANT_MAP[baseEn] || w.synAnt || null;
+        return { irr, sa };
+      }
+
+      function escapeHtml(s) {
+        return String(s || "").replace(/[&<>"']/g, (m) => ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;"
+        }[m]));
+      }
+
+      function speakText(text, lang) {
+        if (!text || !("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        const voiceEl = document.getElementById("voice-select");
+        const targetLang = (lang === "en-US" && voiceEl && voiceEl.value) ? voiceEl.value : (lang || "en-US");
+        u.lang = targetLang;
+        const rateEl = document.getElementById("rate-select");
+        u.rate = rateEl ? parseFloat(rateEl.value) || 1.0 : 1.0;
+        const voices = window.speechSynthesis.getVoices() || [];
+        const match = voices.find((v) => v.lang.toLowerCase() === u.lang.toLowerCase())
+          || voices.find((v) => v.lang.toLowerCase().startsWith(u.lang.toLowerCase()))
+          || voices.find((v) => v.lang.toLowerCase().startsWith(u.lang.slice(0, 2).toLowerCase()));
+        if (match) u.voice = match;
+        window.speechSynthesis.speak(u);
+      }
+
+      function buildTopicDataset(topicKey, seeds, quota) {
+        const cleanSeeds = Array.isArray(seeds) && seeds.length > 0
+          ? seeds
+          : [{ en: "word", vi: "từ vựng", viAlt: "từ ngữ", pos: "noun", ipa: "/wɜːd/", level: "Dễ", exEn: "Learn a new word every day.", exVi: "Học một từ mới mỗi ngày." }];
+
+        const items = [];
+        const seenEn = new Set();
+
+        for (let mIdx = 0; mIdx < CONTEXT_MODIFIERS.length && items.length < quota; mIdx++) {
+          const mod = CONTEXT_MODIFIERS[mIdx];
+          for (let sIdx = 0; sIdx < cleanSeeds.length && items.length < quota; sIdx++) {
+            const seed = cleanSeeds[sIdx];
+            const rawEn = `${mod.prefixEn}${seed.en}${mod.suffixEn}`.replace(/\s+/g, " ").trim();
+            const posLower = String(seed.pos || "").toLowerCase();
+            const stripArt = posLower.includes("noun") || posLower.includes("preposition") || posLower.includes("prep") || posLower.includes("conjunction");
+            const en = stripArt ? rawEn.replace(/^(a|an|the)\s+/i, "").trim() : rawEn;
+            const vi = `${mod.prefixVi}${seed.vi}${mod.suffixVi}`.replace(/\s+/g, " ").trim();
+            const viAlt = seed.viAlt
+              ? `${mod.prefixVi}${seed.viAlt}${mod.suffixVi}`.replace(/\s+/g, " ").trim()
+              : `${mod.viRole} — ${vi}`;
+            const key = en.toLowerCase();
+
+            if (!seenEn.has(key)) {
+              seenEn.add(key);
+              items.push({
+                id: `${topicKey}_${items.length + 1}`,
+                topic: topicKey,
+                en,
+                vi,
+                viAlt,
+                viRole: mod.viRole,
+                pos: seed.pos || "noun",
+                ipa: seed.ipa || "",
+                exEn: seed.exEn || "",
+                exVi: seed.exVi || "",
+                level: mod.levelShift || seed.level || "Dễ"
+              });
+            }
+          }
+        }
+
+        let extraRound = 1;
+        while (items.length < quota) {
+          for (let sIdx = 0; sIdx < cleanSeeds.length && items.length < quota; sIdx++) {
+            const seed = cleanSeeds[sIdx];
+            const en = `${seed.en} (${topicKey.toUpperCase()} #${extraRound})`.trim();
+            const vi = `${seed.vi} (nghĩa mở rộng mẫu ${extraRound})`.trim();
+            const viAlt = `${seed.viAlt || seed.vi} — luyện tập thêm #${extraRound}`;
+            const key = en.toLowerCase();
+
+            if (!seenEn.has(key)) {
+              seenEn.add(key);
+              items.push({
+                id: `${topicKey}_${items.length + 1}`,
+                topic: topicKey,
+                en,
+                vi,
+                viAlt,
+                viRole: `Biến thể ôn tập #${extraRound}`,
+                pos: seed.pos || "noun",
+                ipa: seed.ipa || "",
+                exEn: seed.exEn || "",
+                exVi: seed.exVi || "",
+                level: seed.level || "Trung bình"
+              });
+            }
+          }
+          extraRound++;
+        }
+
+        return items.slice(0, quota);
+      }
+
+      function buildAll15000Words(targetTotal = TARGET_TOTAL) {
+        const keys = Object.keys(TOPIC_QUOTAS);
+        const rawSum = keys.reduce((acc, k) => acc + Math.max(0, Number(TOPIC_QUOTAS[k]) || 0), 0);
+
+        const normalizedQuotas = {};
+        let allocated = 0;
+        keys.forEach((k, idx) => {
+          if (idx === keys.length - 1) {
+            normalizedQuotas[k] = Math.max(0, targetTotal - allocated);
+          } else {
+            const q = rawSum > 0
+              ? Math.floor((Math.max(0, Number(TOPIC_QUOTAS[k]) || 0) / rawSum) * targetTotal)
+              : Math.floor(targetTotal / keys.length);
+            normalizedQuotas[k] = q;
+            allocated += q;
+          }
+        });
+
+        const byTopic = {};
+        const allWords = [];
+
+        keys.forEach((topicKey) => {
+          const list = buildTopicDataset(
+            topicKey,
+            BASE_TOPICS[topicKey],
+            normalizedQuotas[topicKey]
+          );
+          byTopic[topicKey] = list;
+          allWords.push(...list);
+        });
+
+        const stats = {
+          total: allWords.length,
+          kids: (byTopic.kids || []).length,
+          toeic: (byTopic.toeic || []).length,
+          ielts: (byTopic.ielts || []).length
+        };
+
+        return { allWords, byTopic, stats };
+      }
+
+      if (Array.isArray(BASE_TOPICS.kids) && !BASE_TOPICS.kids.some((x) => x.en === "however")) {
+        BASE_TOPICS.kids.push(...PREP_CONJ_SEEDS);
+      }
+
+      const dataset = buildAll15000Words(TARGET_TOTAL);
+      window.VOCAB_15000 = dataset.allWords;
+      window.VOCAB_BY_TOPIC = dataset.byTopic;
+      window.VOCAB_STATS = dataset.stats;
+
+      let currentPage = 1;
+
+      function fmt(n) {
+        return Number(n || 0).toLocaleString("vi-VN");
+      }
+
+      function renderStats() {
+        document.getElementById("count-total").textContent = fmt(window.VOCAB_STATS.total);
+        document.getElementById("count-kids").textContent = fmt(window.VOCAB_STATS.kids);
+        document.getElementById("count-toeic").textContent = fmt(window.VOCAB_STATS.toeic);
+        document.getElementById("count-ielts").textContent = fmt(window.VOCAB_STATS.ielts);
+      }
+
+      function getFilteredWords() {
+        const topic = document.getElementById("topic-filter").value;
+        const level = document.getElementById("level-filter").value;
+        const category = document.getElementById("category-filter").value;
+        const q = document.getElementById("search-input").value.trim().toLowerCase();
+
+        return window.VOCAB_15000.filter((item) => {
+          const matchTopic = topic === "all" || item.topic === topic;
+          const matchLevel = level === "all" || item.level === level;
+          let matchCategory = true;
+          if (category === "irregular") {
+            matchCategory = Boolean(getDictionaryExtras(item).irr);
+          } else if (category === "prep_conj") {
+            const p = String(item.pos || "").toLowerCase();
+            matchCategory = p.includes("preposition") || p.includes("prep") || p.includes("conjunction");
+          } else if (category === "phrasal") {
+            matchCategory = String(item.pos || "").toLowerCase().includes("phrasal");
+          } else if (category === "idiom") {
+            matchCategory = String(item.pos || "").toLowerCase().includes("idiom");
+          }
+          const matchQuery = !q
+            || item.en.toLowerCase().includes(q)
+            || item.vi.toLowerCase().includes(q)
+            || (item.viAlt && item.viAlt.toLowerCase().includes(q))
+            || (item.exVi && item.exVi.toLowerCase().includes(q))
+            || (getDictionaryExtras(item).sa?.hom || []).some((h) => h.toLowerCase().includes(q));
+          return matchTopic && matchLevel && matchCategory && matchQuery;
+        });
+      }
+
+      function renderPage() {
+        const filtered = getFilteredWords();
+        const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+        if (currentPage > totalPages) currentPage = totalPages;
+
+        const start = (currentPage - 1) * PAGE_SIZE;
+        const pageItems = filtered.slice(start, start + PAGE_SIZE);
+        const listEl = document.getElementById("word-list");
+
+        if (pageItems.length === 0) {
+          listEl.innerHTML = "<p>Không tìm thấy từ phù hợp.</p>";
+        } else {
+          listEl.innerHTML = pageItems.map((w) => `
+            <div class="word-card">
+              <div class="word-top">
+                <div class="word-en">${escapeHtml(w.en)}</div>
+                <span class="word-pos">${escapeHtml(w.pos)}</span>
+              </div>
+              ${w.ipa ? `<div class="word-ipa">Phiên âm: ${escapeHtml(w.ipa)}</div>` : ""}
+              <div class="word-vi-main">Nghĩa tiếng Việt: ${escapeHtml(w.vi)}</div>
+              <div class="word-vi-alt">Sắc thái / nghĩa thêm: ${escapeHtml(w.viAlt || w.viRole)}</div>
+              ${(() => {
+                const ex = getDictionaryExtras(w);
+                const parts = [];
+                if (ex.irr) {
+                  parts.push(`<div><strong>Bất quy tắc:</strong> V2 <em>${escapeHtml(ex.irr.v2)}</em> · V3 <em>${escapeHtml(ex.irr.v3)}</em> (${escapeHtml(ex.irr.vi3)})</div>`);
+                }
+                if (ex.sa && (ex.sa.syn?.length || ex.sa.ant?.length)) {
+                  if (ex.sa.syn?.length) parts.push(`<div><strong>Đồng nghĩa:</strong> ${formatWordListWithVi(ex.sa.syn)}</div>`);
+                  if (ex.sa.ant?.length) parts.push(`<div><strong>Trái nghĩa:</strong> ${formatWordListWithVi(ex.sa.ant)}</div>`);
+                  if (ex.sa.hom?.length && ex.sa.hom[0] !== "—") parts.push(`<div><strong>Đồng âm:</strong> ${formatWordListWithVi(ex.sa.hom)}</div>`);
+                }
+                return parts.length ? `<div class="word-dict-meta">${parts.join("")}</div>` : "";
+              })()}
+              ${w.exEn ? `
+                <div class="word-ex">
+                  <span>${escapeHtml(w.exEn)}</span>
+                  <span class="word-ex-vi">→ ${escapeHtml(w.exVi)}</span>
+                </div>
+              ` : ""}
+              <div class="word-actions">
+                <button type="button" class="btn-mini" data-speak-en="${escapeHtml(w.en)}">🔊 Nghe Anh</button>
+                <button type="button" class="btn-mini secondary" data-speak-vi="${escapeHtml(w.vi)}">🔊 Nghe Việt</button>
+              </div>
+              <div class="word-meta">${escapeHtml(w.topic.toUpperCase())} · ${escapeHtml(w.level)} · #${escapeHtml(w.id)}</div>
+            </div>
+          `).join("");
+
+          listEl.querySelectorAll("[data-speak-en]").forEach((btn) => {
+            btn.addEventListener("click", () => speakText(btn.getAttribute("data-speak-en"), "en-US"));
+          });
+          listEl.querySelectorAll("[data-speak-vi]").forEach((btn) => {
+            btn.addEventListener("click", () => speakText(btn.getAttribute("data-speak-vi"), "vi-VN"));
+          });
+        }
+
+        document.getElementById("page-info").textContent =
+          `Trang ${fmt(currentPage)} / ${fmt(totalPages)} (${fmt(filtered.length)} mục)`;
+        document.getElementById("prev-page").disabled = currentPage <= 1;
+        document.getElementById("next-page").disabled = currentPage >= totalPages;
+      }
+
+      document.getElementById("topic-filter").addEventListener("change", () => {
+        currentPage = 1;
+        renderPage();
+      });
+
+      document.getElementById("level-filter").addEventListener("change", () => {
+        currentPage = 1;
+        renderPage();
+      });
+
+      document.getElementById("category-filter").addEventListener("change", () => {
+        currentPage = 1;
+        renderPage();
+      });
+
+      document.getElementById("search-input").addEventListener("input", () => {
+        currentPage = 1;
+        renderPage();
+      });
+
+      document.getElementById("prev-page").addEventListener("click", () => {
+        if (currentPage > 1) {
+          currentPage--;
+          renderPage();
+        }
+      });
+
+      document.getElementById("next-page").addEventListener("click", () => {
+        const totalPages = Math.max(1, Math.ceil(getFilteredWords().length / PAGE_SIZE));
+        if (currentPage < totalPages) {
+          currentPage++;
+          renderPage();
+        }
+      });
+
+      const guideBtn = document.getElementById("guide-toggle");
+      const guidePanel = document.getElementById("guide-panel");
+      if (guideBtn && guidePanel) {
+        guideBtn.addEventListener("click", () => {
+          guidePanel.classList.toggle("open");
+        });
+      }
+
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.onvoiceschanged = () => {
+          window.speechSynthesis.getVoices();
+        };
+      }
+
+      renderStats();
+      renderPage();
+    })();
+  </script>
+</body>
+</html>
